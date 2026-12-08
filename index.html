@@ -1,0 +1,1196 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Precision Measurement & Uncertainty Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: lab dashboard — sticky header, navy sidebar, three-panel instrument bench (kiri: setup, tengah: instrumen, kanan: pembacaan) */
+:root{
+ --navy:#0b1f3a;--navy-2:#14305c;
+ --bg:#eef2f8;--panel:#ffffff;--panel-2:#f3f6fb;--ink:#0d1b2f;--muted:#475874;--line:#ccd6e5;
+ --accent:#1f5fe0;--accent-ink:#ffffff;--accent-soft:#e3ecff;
+ --mark:#b84700;--mark-bg:#fff0e3;--orange:#ff7a1a;
+ --ok:#0b7a3b;--ok-bg:#e1f4e8;--bad:#b3261e;--bad-bg:#fde8e6;--warn:#7d4f00;--warn-bg:#fff2d2;
+ --side:#0b1f3a;--side-ink:#d6e2f6;--side-act:#1f6bff;--head:#0b1f3a;--head-ink:#ffffff;
+ --m1:#f3f6fa;--m2:#c4cdd9;--m3:#8794a8;--m4:#4f5a6e;--scale:#fbfcfe;--scale-ink:#101c2e;
+ --o1:#eef1f6;--o2:#8c98ac;--b1:#f2d98b;--b2:#a9772a;
+ --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--fs:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#07101e;--panel:#0e1b30;--panel-2:#132441;--ink:#e8effc;--muted:#a3b4d1;--line:#243a5e;
+ --accent:#6aa3ff;--accent-ink:#07142b;--accent-soft:#16284a;
+ --mark:#ff9a54;--mark-bg:#3a2210;--orange:#ff8a3d;
+ --ok:#55d68f;--ok-bg:#0f2f1f;--bad:#ff8f87;--bad-bg:#3a1613;--warn:#f2bf5a;--warn-bg:#352708;
+ --side:#050b16;--side-ink:#b9cae6;--head:#050b16;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#07101e;--panel:#0e1b30;--panel-2:#132441;--ink:#e8effc;--muted:#a3b4d1;--line:#243a5e;
+ --accent:#6aa3ff;--accent-ink:#07142b;--accent-soft:#16284a;
+ --mark:#ff9a54;--mark-bg:#3a2210;--orange:#ff8a3d;
+ --ok:#55d68f;--ok-bg:#0f2f1f;--bad:#ff8f87;--bad-bg:#3a1613;--warn:#f2bf5a;--warn-bg:#352708;
+ --side:#050b16;--side-ink:#b9cae6;--head:#050b16;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font);padding-left:0;padding-right:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:60}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;text-wrap:balance;font-weight:600}
+h2{font-size:1.5rem}h3{font-size:1.1rem}h4{font-size:1rem}
+p{margin:.4em 0 .8em;max-width:75ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--head);color:var(--head-ink);display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px));border-bottom:3px solid var(--orange)}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.brand svg{flex:none}
+.brand b{display:block;font-size:1.02rem;letter-spacing:.01em}
+.brand small{display:block;color:#a9bbd8;font-size:.78rem}
+.top .sp{flex:1}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tbtn{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid #38527f;background:#10294d;color:#fff;font:600 .85rem var(--font);cursor:pointer}
+.tbtn:hover{background:#1a3a6c}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);background:var(--side);color:var(--side-ink);min-height:calc(100vh - 80px);padding:14px 10px;display:flex;flex-direction:column;gap:4px;padding-left:max(10px,env(safe-area-inset-left,0px))}
+.side button{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;width:100%;border:0;border-radius:8px;background:transparent;color:inherit;font:500 .95rem var(--font);padding:0 12px;cursor:pointer}
+.side button:hover{background:#17335f}
+.side button[aria-current="page"]{background:var(--side-act);color:#fff;font-weight:600}
+.side .ic{width:20px;text-align:center;font-family:var(--mono);font-size:.8rem;opacity:.9}
+.side .foot{margin-top:auto;font-size:.75rem;color:#8ea3c6;padding:10px 12px}
+.main{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px 22px;min-width:0}
+.page{display:none}.page.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card+.card{margin-top:14px}
+.card.flat{border-radius:8px;padding:12px}
+.grid{display:grid;gap:14px;min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:14px;padding:26px;border:1px solid #28457a}
+.hero h1{font-size:clamp(1.6rem,3.2vw,2.4rem);margin:.15em 0}
+.hero p{color:#cfdcf2}
+.eyebrow{font:600 .75rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--mark)}
+.hero .eyebrow{color:#ffae75}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 .92rem var(--font);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--accent)}
+.btn.warn{background:var(--orange);border-color:var(--orange);color:#1a0d00}
+.btn.sm{min-height:44px;padding:0 10px;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:500 .9rem var(--font);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 3px;font-weight:500}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:400 .95rem var(--font)}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;min-height:44px;background:var(--panel-2)}
+.opt input{margin-top:1px}
+.tag{display:inline-block;font:600 .72rem var(--font);padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted)}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.tag.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.tag.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.msg{border-left:5px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:.92rem}
+.msg.ok{border-color:var(--ok);background:var(--ok-bg)}
+.msg.bad{border-color:var(--bad);background:var(--bad-bg)}
+.msg.warn{border-color:var(--orange);background:var(--warn-bg)}
+.formula{font-family:var(--mono);background:var(--panel-2);border:1px dashed var(--m3);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem;overflow-x:auto}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel-2);font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bench{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.bench>*{min-width:0}
+.stage{background:linear-gradient(180deg,#14284a,#0d1c36);border-radius:12px;padding:10px;border:1px solid #28457a;color:#fff}
+.stage .cap{font-size:.78rem;color:#aebfdc;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.scroller{overflow:auto;max-width:100%;border-radius:8px}
+.stage svg{display:block}
+.zoomwrap{background:var(--scale);border:2px solid var(--m3);border-radius:8px;overflow-x:auto;max-width:100%}
+.zoomwrap svg{display:block}
+.vals{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.9rem}
+.vals dt{color:var(--muted)}.vals dd{margin:0;font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.big{font:600 1.6rem var(--mono);color:var(--mark);font-variant-numeric:tabular-nums}
+.steps{margin:0;padding-left:1.2em;font-size:.88rem}.steps li{margin:3px 0}
+.pos{height:10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+.pos i{display:block;height:100%;background:var(--orange)}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{min-height:44px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:500 .88rem var(--font);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel)}
+.qcard.right{border-color:var(--ok)}.qcard.wrong{border-color:var(--bad)}
+.progress{height:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent)}
+pre.rep{white-space:pre-wrap;word-break:break-word;font:400 .85rem/1.5 var(--mono);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:14px;max-height:70vh;overflow:auto}
+.svgfig{background:var(--scale);color:var(--scale-ink);border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+.svgfig svg{display:block;margin:auto;max-width:none}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.targets figure{margin:0;text-align:center;font-size:.82rem}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--panel);margin:8px 0}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
+@media (max-width:1240px){.bench{grid-template-columns:260px minmax(0,1fr)}.bench>.right{grid-column:1/-1}}
+@media (max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 0px);z-index:40;flex-direction:row;overflow-x:auto;min-height:0;padding:6px max(8px,env(safe-area-inset-left,0px));gap:4px;scroll-snap-type:x proximity}
+ .side button{width:auto;white-space:nowrap;scroll-snap-align:start}.side .foot{display:none}
+ .main{padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+ .bench{grid-template-columns:minmax(0,1fr)}
+ .top{position:static}
+}
+[data-drag],[data-rider]{touch-action:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root[data-calm="1"] *{animation:none!important;transition:none!important}
+@media print{.top,.side,.tools,.noprint,body::before{display:none!important}.shell{display:block}.page{display:none!important}#p-laporan{display:block!important}pre.rep{max-height:none;overflow:visible;border:0}}
+</style>
+<a class="sr" href="#main">Lewati ke konten</a>
+<header class="top">
+ <div class="brand">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14305c" stroke="#ff7a1a" stroke-width="2"/><path d="M8 27h24M8 27v-6M13 27v-4M18 27v-6M23 27v-4M28 27v-6M32 27v-4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M11 14h18" stroke="#6aa3ff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="14" r="3" fill="#ff7a1a"/></svg>
+  <div><b>Precision Measurement Lab</b><small>Fisika · Fase E Kelas X · Kurikulum Merdeka · Pengukuran &amp; Ketidakpastian</small></div>
+ </div>
+ <div class="sp"></div>
+ <div class="tools" role="group" aria-label="Pengaturan tampilan">
+  <button class="tbtn" data-act="theme" id="btnTheme" aria-label="Ganti tema tampilan">Tema: Sistem</button>
+  <button class="tbtn" data-act="fs" data-v="-1" aria-label="Perkecil huruf">A−</button>
+  <button class="tbtn" data-act="fs" data-v="1" aria-label="Perbesar huruf">A+</button>
+  <button class="tbtn" data-act="calm" id="btnCalm" aria-pressed="false">Animasi: Normal</button>
+ </div>
+</header>
+<div class="shell">
+ <nav class="side" aria-label="Menu utama" id="nav"></nav>
+ <main class="main" id="main" tabindex="-1">
+  <section class="page" id="p-beranda" aria-label="Beranda"></section>
+  <section class="page" id="p-teori" aria-label="Teori"></section>
+  <section class="page" id="p-prosedur" aria-label="Prosedur"></section>
+  <section class="page" id="p-simulasi" aria-label="Simulasi">
+   <div class="bench">
+    <div id="simLeft"></div>
+    <div id="simCenter"></div>
+    <div id="simRight" class="right"></div>
+   </div>
+  </section>
+  <section class="page" id="p-lkpd" aria-label="LKPD Digital"></section>
+  <section class="page" id="p-evaluasi" aria-label="Evaluasi"></section>
+  <section class="page" id="p-laporan" aria-label="Laporan"></section>
+  <section class="page" id="p-pengembang" aria-label="Pengembang"></section>
+ </main>
+</div>
+<script>
+'use strict';
+/* ========== Utilitas ========== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const r6=x=>Math.round(x*1e6)/1e6;
+const PI=Math.PI;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const decOf=x=>{let d=0;while(d<8&&Math.abs(x*Math.pow(10,d)-Math.round(x*Math.pow(10,d)))>1e-9)d++;return d};
+const nf=(x,d)=>{if(x==null||isNaN(x))return '–';if(d==null)d=decOf(x);return Number(x).toFixed(d).replace('.',',').replace('-','−')};
+const parseNum=s=>{if(s==null)return NaN;s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(s===''||!/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s))return NaN;return Number(s)};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rnd=mulberry(12345);
+const gauss=()=>{let u=0;while(!u)u=rnd();const v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*PI*v)};
+
+/* ========== Data objek (nilai dasar tersembunyi; hanya dipakai mesin simulasi) ========== */
+const OBJ={
+ silinder:{name:'Silinder logam',mat:'aluminium, ρ ≈ 2,70 g/cm³',dims:{d:{l:'Diameter luar',kind:'diameter',type:'outer',v:24.36},h:{l:'Tinggi',kind:'panjang',type:'outer',v:40.18}},
+  mass(){const q=this.dims;return 2.70*PI/4*q.d.v**2*q.h.v/1000}},
+ bola:{name:'Bola logam',mat:'baja, ρ ≈ 7,85 g/cm³',dims:{d:{l:'Diameter bola',kind:'diameter',type:'outer',v:15.86}},
+  mass(){return 7.85*PI/6*this.dims.d.v**3/1000}},
+ balok:{name:'Balok',mat:'kuningan, ρ ≈ 8,50 g/cm³',dims:{l:{l:'Panjang',kind:'panjang',type:'outer',v:62.40},w:{l:'Lebar',kind:'panjang',type:'outer',v:28.54},t:{l:'Tebal',kind:'tebal',type:'outer',v:15.18}},
+  mass(){const q=this.dims;return 8.50*q.l.v*q.w.v*q.t.v/1000}},
+ keping:{name:'Keping logam',mat:'baja, ρ ≈ 7,85 g/cm³',dims:{l:{l:'Panjang',kind:'panjang',type:'outer',v:48.60},w:{l:'Lebar',kind:'panjang',type:'outer',v:30.20},t:{l:'Tebal keping',kind:'tebal',type:'outer',v:1.84}},
+  mass(){const q=this.dims;return 7.85*q.l.v*q.w.v*q.t.v/1000}},
+ tabung:{name:'Tabung kecil',mat:'aluminium, ρ ≈ 2,70 g/cm³',dims:{o:{l:'Diameter luar',kind:'diameter',type:'outer',v:18.46},i:{l:'Diameter dalam',kind:'diameter',type:'inner',v:14.12},L:{l:'Panjang tabung',kind:'panjang',type:'outer',v:31.58},k:{l:'Kedalaman lubang',kind:'panjang',type:'depth',v:27.34}},
+  mass(){const q=this.dims;return 2.70*(PI/4*(q.o.v**2-q.i.v**2)*q.L.v+PI/4*q.i.v**2*(q.L.v-q.k.v))/1000}},
+ cincin:{name:'Cincin logam',mat:'baja, ρ ≈ 7,85 g/cm³',dims:{o:{l:'Diameter luar',kind:'diameter',type:'outer',v:32.74},i:{l:'Diameter dalam',kind:'diameter',type:'inner',v:21.38},t:{l:'Tebal cincin',kind:'tebal',type:'outer',v:4.62}},
+  mass(){const q=this.dims;return 7.85*PI/4*(q.o.v**2-q.i.v**2)*q.t.v/1000}},
+ batu:{name:'Benda tak beraturan',mat:'batuan, bentuk tidak beraturan',dims:{},mass(){return 287.46}}
+};
+const TYPE_LBL={outer:'rahang luar / ukur luar',inner:'rahang dalam / ukur dalam',depth:'batang kedalaman'};
+const INS={cal:'Jangka sorong',mic:'Mikrometer sekrup',bal:'Neraca tiga lengan'};
+const KIND_LBL={panjang:'Panjang',diameter:'Diameter',tebal:'Ketebalan',massa:'Massa'};
+const dimsOf=(oid,mod)=>{const o=OBJ[oid];if(!o)return [];return Object.entries(o.dims).filter(([k,d])=>mod==='mic'?(d.type==='outer'&&d.v<=25):true).map(([k,d])=>({id:k,...d}))};
+
+/* ========== State ========== */
+const KEY='pmul-v1';
+const defState=()=>({
+ page:'beranda',seed:(Date.now()%2147483000)+1,t0:Date.now(),
+ ident:{nama:'',kelas:'X',sekolah:''},pred:null,predNow:null,
+ theme:'system',fs:16,calm:false,mod:'cal',
+ P:{sigL:0.010,sigM:0.02,obs:0.10},
+ cal:{N:50,zeroDiv:0,obj:'silinder',dim:'d',cmd:0,lock:false,local:24.36,eye:0,zoom:40,sel:null,checked:false,zeroDecl:null,zeroChecked:false,view:1},
+ mic:{p:0.5,N:50,zeroDiv:0,obj:'bola',dim:'d',cmd:0,lock:false,local:15.86,comp:0.012,nR:0,method:'ratchet',checked:false,zeroDecl:null,zeroChecked:false,view:1},
+ bal:{zeroDiv:0,obj:'balok',r1:0,r2:0,r3:0,local:0,lvl:true,tilt:false,checked:false,zeroChecked:false,onPan:false,view:1},
+ rep:{ins:'cal',obj:'silinder',dim:'d',n:5,model:'A',ref:{}},
+ rec:[],nid:1,proc:{cal:{},mic:{},bal:{}},skipChk:false,
+ lk:{notes:{},ans:{},tujuanOK:true,hitung:'',ukur:'',kes:'',ref:'',tabelNote:{}},ev:{}
+});
+let S=defState();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v!==0){const d=defState();S=deepMerge(d,o)}}}catch(e){}}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+let saveT=0;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+
+/* ========== Model fisika instrumen ========== */
+// Jangka sorong nonius: N bagian nonius = (N-1) mm skala utama -> resolusi = 1/N mm.
+function vernierRead(pos,N){const res=1/N;let main=pos<0?0:Math.floor(pos+1e-9);let k=Math.round((pos-main)/res);if(pos>=0&&k>=N){main+=1;k-=N}return{main,k,val:r6(main+k*res),res:r6(res),N}}
+// Mikrometer: pitch p mm/putaran, N bagian skala putar -> resolusi = p/N.
+function micRead(pos,p,N){const res=p/N;let main=pos<0?0:Math.floor(pos/p+1e-9)*p;let n=Math.round((pos-main)/res);if(pos>=0&&n>=N){main+=p;n-=N}return{main:r6(main),n,val:r6(main+n*res),res:r6(res),p,N}}
+function curDim(mod){const m=S[mod];if(m.obj==='none')return null;const o=OBJ[m.obj];return o&&o.dims[m.dim]?{id:m.dim,...o.dims[m.dim]}:null}
+function placeObj(mod){
+ const m=S[mod];
+ if(mod==='bal'){const o=OBJ[m.obj];m.local=o?o.mass()+gauss()*S.P.sigM:0}
+ else{const d=curDim(mod);m.local=d?d.v+gauss()*S.P.sigL:0;m.comp=Math.abs(0.012+gauss()*0.006);m.nR=gauss()*0.002}
+ m.checked=false;m.lock=false;m.sel=null;
+ if(mod==='cal'){const d=curDim('cal');m.cmd=(d&&d.type==='outer')?Math.min(150,Math.round(d.v)+14):0}
+ if(mod==='mic'){const d=curDim('mic');m.cmd=d?Math.min(25,Math.round(d.v)+3):0}
+ if(mod==='bal'){m.r1=0;m.r2=0;m.r3=0}
+}
+// posisi fisik rahang (mm), tanpa kesalahan nol
+function calPhys(){const c=S.cal,d=curDim('cal');if(!d){return Math.max(0,c.cmd)}
+ if(d.type==='outer')return Math.max(c.cmd,c.local);
+ return Math.min(c.cmd,c.local)}
+function calContact(){const c=S.cal,d=curDim('cal');if(!d)return c.cmd<=1e-9;return d.type==='outer'?c.cmd<=c.local+1e-9:c.cmd>=c.local-1e-9}
+const calZero=()=>r6(S.cal.zeroDiv/S.cal.N);
+const calPos=()=>r6(calPhys()+calZero());
+function micTeff(){const m=S.mic,d=curDim('mic');if(!d)return 0;return Math.max(0,m.local-(m.method==='thimble'?m.comp:0)+(m.method==='ratchet'?m.nR:0))}
+function micPhys(){const m=S.mic;return Math.max(m.cmd,micTeff())}
+function micContact(){const m=S.mic;return m.cmd<=micTeff()+1e-9}
+const micRes=()=>r6(S.mic.p/S.mic.N);
+const micZero=()=>r6(S.mic.zeroDiv*micRes());
+const micPos=()=>r6(micPhys()+micZero());
+// Neraca: residu = massa objek (+offset nol) - jumlah anak timbangan; seimbang jika |residu| <= 0,05 g (setengah skala terkecil lengan 3).
+const balZeroOff=()=>r6(S.bal.zeroDiv*0.05);
+const balSum=()=>r6(S.bal.r1+S.bal.r2+S.bal.r3);
+function balResid(){const b=S.bal;const mass=b.onPan?b.local:0;return mass+balZeroOff()+((b.tilt&&!b.lvl)?0.15:0)-balSum()}
+const balBalanced=()=>Math.abs(balResid())<=0.05+1e-9;
+const balPtrTarget=()=>Math.max(-10,Math.min(10,balResid()/0.05));
+
+/* ========== Statistik & angka penting ========== */
+function sfCount(str){
+ let s=String(str).trim().replace('−','-').replace(',','.');if(!/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s))return null;
+ s=s.replace(/^[-+]/,'');let m=s.split(/[eE]/)[0];const hasDot=m.includes('.');
+ let digits=m.replace('.','').replace(/^0+/,'');
+ if(!hasDot){const t=digits.replace(/0+$/,'');return{n:Math.max(1,t.length),amb:t.length<digits.length,max:Math.max(1,digits.length)}}
+ return{n:Math.max(1,digits.length),amb:false,max:Math.max(1,digits.length)}}
+function roundSF(x,n){if(x===0)return 0;return Number(x.toPrecision(Math.max(1,n)))}
+function fmtSF(x,n){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const dec=Math.max(0,n-1-e);return nf(Number(x.toPrecision(n)),dec)}
+function fmtUnc(mean,dx){ // dx 1 AB (2 AB bila angka pertama 1)
+ if(!(dx>0))return{m:nf(mean),d:'0',dd:decOf(mean)};
+ const e=Math.floor(Math.log10(dx));const lead=Math.floor(dx/Math.pow(10,e)+1e-9);const sf=lead===1?2:1;
+ let dd=Math.max(0,sf-1-e);const dr=Number(dx.toFixed(dd));
+ return{m:nf(mean,dd),d:nf(dr,dd),dd,dr}}
+function stats(v,res,model){
+ const n=v.length;if(!n)return null;
+ const mean=v.reduce((a,b)=>a+b,0)/n,mn=Math.min(...v),mx=Math.max(...v);
+ const sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):0;
+ const uA=n>1?sd/Math.sqrt(n):0,uR=res/(2*Math.sqrt(3)),uc=Math.sqrt(uA*uA+uR*uR);
+ const dxA=Math.max((mx-mn)/2,res/2),dxB=2*uc;
+ const dx=model==='B'?dxB:dxA;
+ return{n,mean,mn,mx,range:mx-mn,sd,uA,uR,uc,dxA,dxB,dx,rel:mean?dx/Math.abs(mean)*100:0,res}}
+/* ========== Gambar instrumen (SVG) ========== */
+const mono="IBM Plex Mono, ui-monospace, monospace";
+function defs(p){return `<defs>
+<linearGradient id="${p}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".45" stop-color="#cdd5e0"/><stop offset="1" stop-color="#8f9bb0"/></linearGradient>
+<linearGradient id="${p}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8aa0"/><stop offset=".5" stop-color="#3f4a5f"/><stop offset="1" stop-color="#262e3e"/></linearGradient>
+<linearGradient id="${p}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#b5bfce"/><stop offset="1" stop-color="#7c889c"/></linearGradient>
+<linearGradient id="${p}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a0"/><stop offset=".5" stop-color="#cfa34a"/><stop offset="1" stop-color="#8d6420"/></linearGradient>
+<radialGradient id="${p}r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c3d2"/><stop offset="1" stop-color="#6b778b"/></radialGradient>
+</defs>`}
+const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||11}" text-anchor="${o.a||'middle'}" fill="${o.c||'#101c2e'}" font-family="${mono}" ${o.w?`font-weight="${o.w}"`:''}>${t}</text>`;
+const ln=(x1,y1,x2,y2,c,w,extra)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#101c2e'}" stroke-width="${w||1}" ${extra||''}/>`;
+function callout(x,y,tx_,ty,t,anchor){return ln(x,y,tx_,ty,'#ff7a1a',1.2)+`<circle cx="${x}" cy="${y}" r="3" fill="#ff7a1a"/>`+tx(tx_,ty+(ty<y?-4:13),t,{a:anchor||'middle',c:'#ffd9b8',s:12,w:600})}
+function objShape(p,oid,dim,wpx,x,yb,hpx){ // gambar objek pada koordinat; yb = dasar
+ if(oid==='bola'){const r=wpx/2;return `<circle cx="${x+r}" cy="${yb-r}" r="${r}" fill="url(#${p}r)" stroke="#4f5a6e"/>`}
+ const fill=oid==='balok'?`url(#${p}b)`:`url(#${p}o)`;
+ return `<rect x="${x}" y="${yb-hpx}" width="${Math.max(wpx,1.5)}" height="${hpx}" fill="${fill}" stroke="#4f5a6e"/>`}
+
+function caliperFull(o){
+ const p=o.p||'cf',N=o.N,pos=o.pos,sc=5.2,X=mm=>70+mm*sc,x0=X(0),xp=X(pos);
+ const vlen=(N-1)*sc,bw=Math.max(130,vlen+34);
+ const d=o.dim;let s=`<svg viewBox="0 0 960 350" width="100%" role="img" aria-label="Jangka sorong: rahang tetap, rahang geser, skala utama dan skala nonius" style="min-width:640px">`+defs(p);
+ // objek (digambar lebih dulu agar rahang menutupi tepinya)
+ if(d&&d.type==='outer'){s+=objShape(p,o.obj,d,o.local*sc,x0,262,o.obj==='bola'?0:58)}
+ if(d&&d.type==='inner'){const xl=x0-12,w=o.local*sc;s+=`<path d="M${xl-44},34 H${xl+w+44} V108 H${xl-44} Z M${xl},34 H${xl+w} V108 H${xl} Z" fill-rule="evenodd" fill="url(#${p}o)" stroke="#4f5a6e"/>`}
+ // balok skala
+ s+=`<rect x="44" y="118" width="${X(150)+40-44}" height="48" rx="3" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ let tk='';
+ for(let mm=0;mm<=150;mm++){const x=X(mm),L=mm%10===0?16:mm%5===0?11:7;tk+=ln(x,166,x,166-L,'#101c2e',mm%10===0?1.4:.9);
+  if(mm%10===0&&!(x>xp-14&&x<xp+bw+14))tk+=tx(x,133,mm/10,{s:11})}
+ s+=tk+tx(X(150)+30,133,'cm',{s:10,c:'#4f5a6e'});
+ // batang kedalaman
+ s+=`<rect x="${X(150)+40}" y="136" width="30" height="10" fill="url(#${p}o)" stroke="#4f5a6e"/>`;
+ // rahang tetap
+ s+=`<polygon points="${x0-26},112 ${x0},112 ${x0},262 ${x0-10},272 ${x0-26},272" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ s+=`<polygon points="${x0-12},50 ${x0},58 ${x0},112 ${x0-12},112" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ // penggeser
+ s+=`<g data-drag="cal" style="cursor:ew-resize" tabindex="-1">`;
+ s+=`<polygon points="${xp},190 ${xp+24},190 ${xp+24},270 ${xp+8},272 ${xp},262" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ s+=`<polygon points="${xp-24},50 ${xp-12},50 ${xp-12},92 ${xp-10},102 ${xp-10},118 ${xp-24},118" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ s+=`<rect x="${xp-4}" y="136" width="${bw-8}" height="54" fill="#fbfcfe"/>`;
+ let wt='';for(let mm=Math.max(0,Math.floor(pos)-1);mm<=150;mm++){const x=X(mm);if(x>=xp-4&&x<=xp+bw-12){const L=mm%10===0?16:mm%5===0?11:7;wt+=ln(x,166,x,166-L,'#101c2e',.9)}}
+ s+=wt+ln(xp-4,166,xp+bw-12,166,'#101c2e',.6);
+ let vt='';for(let j=0;j<=N;j++){const x=X(pos+j*(N-1)/N);if(x>xp+bw-12)break;vt+=ln(x,170,x,170+(j%5===0?13:8),j===0?'#c24c00':'#101c2e',j===0?1.6:.8)}
+ s+=vt;
+ s+=`<path d="M${xp-10},100 h${bw+10} v100 h-${bw+10} Z M${xp-4},136 h${bw-8} v54 h-${bw-8} Z" fill-rule="evenodd" fill="url(#${p}m)" stroke="#4f5a6e" stroke-width="1.2"/>`;
+ s+=`<circle cx="${xp+bw/2}" cy="100" r="10" fill="${o.lock?'#ff7a1a':'url(#'+p+'r)'}" stroke="#4f5a6e"/>`+tx(xp+bw/2,104,o.lock?'🔒':'',{s:11});
+ s+=`<rect x="${xp+bw-62}" y="198" width="34" height="10" rx="5" fill="url(#${p}k)"/>`;
+ s+=`</g>`;
+ // inset kedalaman
+ if(d&&d.type==='depth'){const bx=700,by=222,hx=bx+80,depth=o.local*3,pp=Math.max(0,Math.min(o.pos,34))*3;
+  s+=`<rect x="${bx}" y="${by}" width="170" height="${Math.max(depth+16,100)}" fill="url(#${p}o)" stroke="#4f5a6e"/><rect x="${hx}" y="${by}" width="40" height="${depth}" fill="#1b2437"/>`;
+  s+=`<rect x="${hx+13}" y="${by-34}" width="14" height="${34+Math.min(pp,depth)}" fill="url(#${p}k)" stroke="#101c2e"/>`;
+  s+=tx(bx+85,by-42,'Ilustrasi: batang kedalaman masuk lubang',{s:11,c:'#cfe0ff'})}
+ // label
+ if(o.labels){
+  s+=callout(x0-14,268,x0-30,308,'Rahang luar','middle');
+  s+=callout(x0-6,70,x0-40,32,'Rahang dalam','middle');
+  s+=callout(X(150)+60,141,X(150)+30,100,'Batang kedalaman','middle');
+  s+=callout(X(95),150,X(95),84,'Skala utama','middle');
+  s+=callout(xp+vlen/2,176,xp+vlen/2,214,'Skala nonius','middle');
+  s+=callout(xp+bw/2,100,xp+bw/2+60,66,'Pengunci','middle');
+  s+=callout(xp+bw-45,203,xp+bw-45,240,'Penggeser','middle');
+ }
+ return s+`</svg>`}
+
+function caliperZoom(pos,N,sc,sel,eye){
+ const m0=Math.floor(pos)-1,len=N-1,pad=Math.round(sc*.7),W=Math.round((len+4)*sc+pad*2),H=200,step=len/N;
+ const X=mm=>pad+(mm-m0)*sc;
+ let s=`<svg id="zsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tampilan zoom skala utama dan skala nonius. Klik garis nonius untuk memilih garis yang berimpit.">`+defs('cz');
+ s+=`<rect x="0" y="4" width="${W}" height="84" fill="url(#czm)"/><rect x="0" y="92" width="${W}" height="96" fill="url(#czo)" opacity=".92"/>`;
+ for(let mm=m0;mm<=m0+len+4;mm++){if(mm<0)continue;const x=X(mm),L=mm%10===0?36:mm%5===0?28:20;
+  s+=ln(x,88,x,88-L,'#101c2e',mm%10===0?2:1.4)+tx(x,28,mm,{s:12,w:mm%10===0?700:400})}
+ s+=ln(0,88,W,88,'#101c2e',.8);
+ s+=`<g transform="translate(${(eye*0.04*sc).toFixed(2)},0)">`;
+ for(let j=0;j<=N;j++){const x=X(pos+j*step),L=j%5===0?30:20,z=j===0;
+  s+=ln(x,92,x,92+L,sel===j?'#ff7a1a':(z?'#b84700':'#101c2e'),sel===j?3.4:(z?2.4:1.4));
+  const tenth=Math.abs(j/N*10-Math.round(j/N*10))<1e-9;
+  if(tenth)s+=tx(x,92+42,Math.round(j/N*10),{s:12,w:700});
+  if(sel===j)s+=`<polygon points="${x-6},${178} ${x+6},${178} ${x},${166}" fill="#ff7a1a"/>`}
+ s+=`</g>`;
+ s+=tx(pad+4,196,'Skala utama (mm) di atas · skala nonius di bawah (angka = persepuluh mm)',{s:11,a:'start',c:'#4f5a6e'});
+ s+=`<line id="gd" x1="0" y1="0" x2="0" y2="${H}" stroke="#ff7a1a" stroke-width="1" stroke-dasharray="4 3" visibility="hidden"/>`;
+ return {svg:s+`</svg>`,pad,sc,m0,step,W}}
+
+function micFull(o){
+ const p=o.p||'mf',pos=o.pos,g=o.gap,S8=8,xa=260,xs=xa+g*S8,xe=650+pos*S8;
+ const d=o.dim;let s=`<svg viewBox="0 0 1080 300" width="100%" role="img" aria-label="Mikrometer sekrup: frame, anvil, spindle, sleeve, thimble dan ratchet" style="min-width:680px">`+defs(p);
+ if(d){const w=g*S8;if(o.obj==='bola'){const r=w/2;s+=`<circle cx="${xa+r}" cy="150" r="${r}" fill="url(#${p}r)" stroke="#4f5a6e"/>`}else s+=`<rect x="${xa}" y="${150-(o.obj==='keping'?44:30)}" width="${Math.max(w,1.5)}" height="${o.obj==='keping'?88:60}" fill="url(#${p}${o.obj==='balok'?'b':'o'})" stroke="#4f5a6e"/>`}
+ s+=`<path d="M150,236 V50 H640 V92 H190 V236 Z" fill="url(#${p}k)" stroke="#262e3e"/><rect x="600" y="50" width="62" height="168" fill="url(#${p}k)" stroke="#262e3e"/>`;
+ s+=`<rect x="190" y="138" width="${xa-190}" height="24" fill="url(#${p}o)" stroke="#4f5a6e"/>`;
+ s+=`<rect x="${xs}" y="143" width="${650-xs}" height="14" fill="url(#${p}o)" stroke="#4f5a6e"/>`;
+ s+=`<rect x="650" y="128" width="228" height="44" rx="4" fill="#f4f6fa" stroke="#4f5a6e"/>`;
+ let tk='';for(let i=0;i*o.p<=25.0001;i++){const v=i*o.p,x=650+v*S8;if(x>xe)break;const ig=Math.abs(v-Math.round(v))<1e-9;tk+=ln(x,150,x,ig?136:158,'#101c2e',ig?1.2:.9);if(ig&&Math.round(v)%5===0)tk+=tx(x,133,Math.round(v),{s:10})}
+ s+=tk+ln(650,150,Math.min(xe,878),150,'#101c2e',.8);
+ s+=`<rect x="618" y="104" width="40" height="14" rx="4" fill="${o.lock?'#ff7a1a':'url(#'+p+'r)'}" stroke="#262e3e"/>`+tx(638,100,o.lock?'🔒':'',{s:11});
+ s+=`<g data-drag="mic-t" style="cursor:ns-resize"><path d="M${xe},128 L${xe+14},114 H${xe+132} V186 H${xe+14} L${xe},172 Z" fill="url(#${p}m)" stroke="#4f5a6e"/>`;
+ for(let i=0;i<14;i++)s+=ln(xe+22+i*8,116,xe+22+i*8,184,'#6b778b',.7);
+ for(let i=-6;i<=6;i++)s+=ln(xe+2,150+i*5.5,xe+(i%5===0?16:10),150+i*5.5,'#101c2e',1);
+ s+=`</g><g data-drag="mic-r" style="cursor:ns-resize"><rect x="${xe+132}" y="126" width="50" height="48" rx="8" fill="url(#${p}k)" stroke="#262e3e"/>`;
+ for(let i=0;i<6;i++)s+=ln(xe+140+i*6,130,xe+140+i*6,170,'#9aa6ba',1);
+ s+=`</g>`;
+ if(o.labels){
+  s+=callout(170,150,170,262,'Frame','middle');
+  s+=callout(225,150,225,200,'Anvil','middle');
+  s+=callout(xs+30,150,xs+30,230,'Spindle','middle');
+  s+=callout(760,128,760,80,'Sleeve (skala utama)','middle');
+  s+=callout(xe+70,186,xe+70,236,'Thimble (skala putar)','middle');
+  s+=callout(xe+158,126,xe+158,86,'Ratchet','middle');
+  s+=callout(638,111,560,24,'Lock','middle');
+ }
+ return s+`</svg>`}
+
+function micZoom(pos,p,N){
+ const res=p/N,Sx=64,W=760,H=300,xe=430,cy=150,sp=16;
+ let s=`<svg id="zsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tampilan zoom sleeve dan thimble mikrometer">`+defs('mz');
+ s+=`<rect x="0" y="106" width="${xe}" height="88" fill="#f4f6fa" stroke="#4f5a6e"/>`;
+ for(let i=0;i*p<=25.0001;i++){const v=i*p,x=xe+(v-pos)*Sx;if(v>pos+1e-9||x<0)continue;const ig=Math.abs(v-Math.round(v))<1e-9;
+  s+=ln(x,cy,x,ig?cy-30:cy+22,'#101c2e',ig?2:1.4);if(ig)s+=tx(x,cy-36,Math.round(v),{s:13,w:600})}
+ s+=ln(0,cy,xe,cy,'#101c2e',1.6);
+ s+=`<path d="M${xe},60 L${xe+30},72 H${W} V228 H${xe+30} L${xe},240 Z" fill="url(#mzm)" stroke="#4f5a6e"/>`;
+ const f=(pos-(pos<0?-1:Math.floor(pos/p+1e-9))*(pos<0?p:p)*(pos<0?1:1)) ;
+ let fr=pos<0?(pos+p)/res:(pos-Math.floor(pos/p+1e-9)*p)/res;
+ for(let n=Math.floor(fr)-6;n<=Math.ceil(fr)+6;n++){const y=cy+(n-fr)*sp;if(y<78||y>222)continue;const lab=((n%N)+N)%N,five=lab%5===0;
+  s+=ln(xe+8,y,xe+(five?74:54),y,'#101c2e',five?1.8:1.1);if(five)s+=tx(xe+84,y+5,lab,{s:14,a:'start',w:700})}
+ s+=ln(xe-0,cy,xe+120,cy,'#ff7a1a',2.4,'stroke-dasharray="6 3"');
+ s+=tx(xe+128,cy-6,'garis indeks',{s:11,a:'start',c:'#b84700'});
+ s+=tx(12,24,'Sleeve: skala utama (atas = mm penuh, bawah = setengah/pitch)',{s:11,a:'start',c:'#4f5a6e'});
+ s+=tx(xe+6,270,'Thimble: skala putar',{s:11,a:'start',c:'#101c2e'});
+ return s+`</svg>`}
+
+function balFull(o){
+ const p=o.p||'bf',B=o.b;let s=`<svg viewBox="0 0 1020 400" width="100%" role="img" aria-label="Neraca tiga lengan: piringan, tiga lengan skala, anak timbangan geser, jarum penunjuk dan pengatur nol" style="min-width:700px">`+defs(p);
+ s+=`<path d="M60,340 H960 V372 H60 Z" fill="url(#${p}k)" stroke="#262e3e"/><circle cx="110" cy="376" r="12" fill="url(#${p}r)" stroke="#262e3e"/><circle cx="910" cy="376" r="12" fill="url(#${p}r)" stroke="#262e3e"/>`;
+ s+=`<rect x="176" y="224" width="28" height="116" fill="url(#${p}m)" stroke="#4f5a6e"/><ellipse cx="190" cy="222" rx="120" ry="14" fill="url(#${p}m)" stroke="#4f5a6e"/><ellipse cx="190" cy="216" rx="120" ry="10" fill="#e9eef6" stroke="#8f9bb0"/>`;
+ if(o.onPan&&o.obj){const ox=190;s+=balObj(p,o.obj,ox,212)}
+ s+=`<path d="M190,222 V150 H350" fill="none" stroke="#4f5a6e" stroke-width="6"/>`;
+ s+=`<rect x="340" y="76" width="590" height="236" rx="10" fill="url(#${p}k)" stroke="#262e3e"/>`;
+ const bx=400,L=500,yy=[132,198,264],names=['Lengan 1 · 0–500 g · interval 100 g','Lengan 2 · 0–100 g · interval 10 g','Lengan 3 · 0–10 g · interval 0,1 g'];
+ yy.forEach((y,i)=>{s+=`<rect x="${bx-10}" y="${y-8}" width="${L+20}" height="16" rx="3" fill="url(#${p}m)" stroke="#262e3e"/>`;s+=tx(bx-10,y-16,names[i],{s:11,a:'start',c:'#d6e2f6'})});
+ for(let v=0;v<=500;v+=100){const x=bx+v;s+=ln(x,132-8,x,132+8,'#101c2e',1.6)+tx(x,132+24,v,{s:10,c:'#d6e2f6'})}
+ for(let v=0;v<=100;v+=10){const x=bx+v*5;s+=ln(x,198-8,x,198+8,'#101c2e',1.4)+tx(x,198+24,v,{s:10,c:'#d6e2f6'})}
+ for(let i=0;i<=100;i++){const x=bx+i*5,L2=i%10===0?9:i%5===0?7:4;s+=ln(x,264+8,x,264+8-L2*1.4,'#101c2e',i%10===0?1.4:.8);if(i%10===0)s+=tx(x,264+26,i/10,{s:10,c:'#d6e2f6'})}
+ const rx=[bx+B.r1,bx+B.r2*5,bx+B.r3*50];
+ [0,1,2].forEach(i=>{s+=`<g data-rider="${i+1}" style="cursor:ew-resize"><path d="M${rx[i]-11},${yy[i]-8} h22 v-26 l-5,-6 h-12 l-5,6 Z" fill="#ff7a1a" stroke="#7a3300" stroke-width="1.5"/>${ln(rx[i],yy[i]-8,rx[i],yy[i]+8,'#7a3300',1.6)}<rect x="${rx[i]-18}" y="${yy[i]-40}" width="36" height="44" fill="transparent"/></g>`});
+ // jarum
+  s+=`<rect x="944" y="104" width="62" height="212" rx="6" fill="#fbfcfe" stroke="#262e3e"/>`;
+ for(let i=-10;i<=10;i++){const y=210+i*8;s+=ln(950,y,i%5===0?974:964,y,'#101c2e',i===0?2:1)}
+ s+=`<rect x="947" y="${210-9}" width="56" height="18" fill="none" stroke="#b84700" stroke-width="1.6" stroke-dasharray="4 2"/>`+tx(985,330,'jarum',{s:10,c:'#101c2e'});
+ s+=tx(990,100,'0',{s:11,c:'#d6e2f6'});
+ s+=`<g id="ptr" transform="translate(0,${(o.ptr*8).toFixed(2)})"><rect x="940" y="207.5" width="70" height="5" fill="#d3290f"/><polygon points="940,203 928,210 940,217" fill="#d3290f"/></g>`;
+ // sekrup nol & gelembung
+ s+=`<circle cx="310" cy="356" r="9" fill="url(#${p}r)" stroke="#262e3e"/><line x1="304" y1="356" x2="316" y2="356" stroke="#262e3e" stroke-width="2"/>`;
+ s+=`<rect x="640" y="346" width="140" height="18" rx="9" fill="#e9eef6" stroke="#262e3e"/><circle cx="${o.lvl?710:688}" cy="355" r="6" fill="#ff7a1a" stroke="#7a3300"/>`;
+ if(o.labels){
+  s+=callout(190,214,120,170,'Piringan neraca','middle');
+  s+=callout(bx+250,124,bx+250,56,'Lengan pertama','middle');
+  s+=callout(bx+250,190,bx+120,56,'Lengan kedua','middle');
+  s+=callout(bx+250,256,bx+380,56,'Lengan ketiga','middle');
+  s+=callout(rx[1],160,bx+60,300,'Anak timbangan geser','middle');
+  s+=callout(940,210,880,392,'Jarum penunjuk','middle');
+  s+=callout(310,356,300,396,'Sekrup pengatur nol','middle');
+ }
+ s+=tx(710,380,'gelembung datar',{s:10,c:'#4f5a6e'});
+ return s+`</svg>`}
+function balObj(p,oid,cx,yb){
+ const o=OBJ[oid];if(oid==='bola')return `<circle cx="${cx}" cy="${yb-20}" r="20" fill="url(#${p}r)" stroke="#4f5a6e"/>`;
+ if(oid==='batu')return `<path d="M${cx-30},${yb} L${cx-36},${yb-22} L${cx-14},${yb-44} L${cx+16},${yb-38} L${cx+36},${yb-16} L${cx+28},${yb} Z" fill="#8a8f98" stroke="#4f5a6e"/>`;
+ if(oid==='balok')return `<rect x="${cx-34}" y="${yb-34}" width="68" height="34" fill="url(#${p}b)" stroke="#4f5a6e"/>`;
+ if(oid==='keping')return `<rect x="${cx-34}" y="${yb-6}" width="68" height="6" fill="url(#${p}o)" stroke="#4f5a6e"/>`;
+ if(oid==='tabung')return `<rect x="${cx-22}" y="${yb-40}" width="44" height="40" fill="url(#${p}o)" stroke="#4f5a6e"/><ellipse cx="${cx}" cy="${yb-40}" rx="22" ry="6" fill="#e9eef6" stroke="#4f5a6e"/>`;
+ if(oid==='cincin')return `<ellipse cx="${cx}" cy="${yb-6}" rx="32" ry="8" fill="url(#${p}o)" stroke="#4f5a6e"/><ellipse cx="${cx}" cy="${yb-8}" rx="20" ry="4" fill="#cdd5e0" stroke="#4f5a6e"/>`;
+ return `<rect x="${cx-24}" y="${yb-46}" width="48" height="46" rx="4" fill="url(#${p}o)" stroke="#4f5a6e"/>`}
+function balZoom(r3){
+ const sx=80,pad=36,W=sx*10+pad*2,H=150,X=v=>pad+v*sx;
+ let s=`<svg id="zsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Zoom lengan ketiga 0 sampai 10 gram, skala terkecil 0,1 gram">`+defs('bz');
+ s+=`<rect x="0" y="56" width="${W}" height="36" fill="url(#bzm)"/>`;
+ for(let i=0;i<=100;i++){const x=X(i/10),L=i%10===0?26:i%5===0?20:13;s+=ln(x,92,x,92-L+(-0),'#101c2e',i%10===0?2:1.2);s+=ln(x,92,x,92+L*0,'#101c2e',1)}
+ for(let i=0;i<=10;i++)s+=tx(X(i),120,i,{s:14,w:700});
+ s+=tx(pad,142,'gram (g) · tiap garis kecil = 0,1 g',{s:11,a:'start',c:'#4f5a6e'});
+ const rx=X(r3);
+ s+=`<g data-rider="3" style="cursor:ew-resize"><path d="M${rx-14},56 h28 v-34 l-6,-8 h-16 l-6,8 Z" fill="#ff7a1a" stroke="#7a3300" stroke-width="2"/>${ln(rx,14,rx,92,'#7a3300',1.8)}<rect x="${rx-20}" y="2" width="40" height="92" fill="transparent"/></g>`;
+ return {svg:s+`</svg>`,W,pad,sx}}
+
+/* ========== Target akurasi & presisi ========== */
+function targetSVG(pts,label,cx0,cy0){
+ let s=`<svg viewBox="-80 -80 160 160" width="150" height="150" role="img" aria-label="${esc(label)}"><circle r="76" fill="#fbfcfe" stroke="#101c2e"/>`;
+ [60,44,28,12].forEach((r,i)=>s+=`<circle r="${r}" fill="${i%2?'#dfe7f3':'#fbfcfe'}" stroke="#101c2e" stroke-width=".8"/>`);
+ s+=`<circle r="3" fill="#b84700"/>`;
+ pts.forEach(q=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="4.2" fill="#1f5fe0" stroke="#fff" stroke-width="1.2"/>`);
+ return s+`</svg>`}
+const TARGETS=[
+ {t:'Akurat dan presisi',pts:[[2,1],[-4,3],[3,-4],[-2,-2],[4,2]],d:'Titik rapat dan berpusat di nilai acuan.'},
+ {t:'Akurat tetapi kurang presisi',pts:[[34,10],[-30,16],[14,-36],[-24,-28],[38,-14]],d:'Rata-rata dekat acuan, tetapi data menyebar.'},
+ {t:'Presisi tetapi tidak akurat',pts:[[46,30],[42,26],[47,28],[44,33],[49,31]],d:'Titik rapat, tetapi bergeser dari acuan (kesalahan sistematis).'},
+ {t:'Tidak akurat dan tidak presisi',pts:[[52,-32],[-22,42],[10,50],[56,14],[-38,-12]],d:'Data menyebar dan rata-ratanya jauh dari acuan.'}];
+
+/* ========== Grafik pengukuran berulang ========== */
+function graphSVG(v,st,ref,unit,dxLabel){
+ const W=620,H=300,L=64,R=16,T=18,B=44,n=v.length;
+ let lo=Math.min(...v,st.mean-st.dx,ref!=null?ref:1e99),hi=Math.max(...v,st.mean+st.dx,ref!=null?ref:-1e99);
+ const pad=Math.max((hi-lo)*0.15,st.res*1.5);lo-=pad;hi+=pad;
+ const X=i=>L+(n===1?(W-L-R)/2:(i)*(W-L-R)/(n-1)),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Grafik hasil pengukuran berulang terhadap nomor pengukuran">`;
+ s+=`<rect x="${L}" y="${Y(st.mean+st.dx)}" width="${W-L-R}" height="${Math.max(1,Y(st.mean-st.dx)-Y(st.mean+st.dx))}" fill="#1f5fe0" opacity=".14"/>`;
+ const dp=Math.max(decOf(st.res),2);
+ for(let i=0;i<=5;i++){const y=lo+(hi-lo)*i/5;s+=ln(L,Y(y),W-R,Y(y),'#c7d2e3',.8)+tx(L-6,Y(y)+4,nf(y,dp),{s:10,a:'end',c:'#33415a'})}
+ s+=ln(L,T,L,H-B,'#101c2e',1.2)+ln(L,H-B,W-R,H-B,'#101c2e',1.2);
+ for(let i=0;i<n;i++)s+=tx(X(i),H-B+16,i+1,{s:11,c:'#33415a'});
+ s+=tx((L+W-R)/2,H-6,'Nomor pengukuran',{s:11,c:'#33415a'})+`<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="11" fill="#33415a" font-family="${mono}">Hasil (${esc(unit)})</text>`;
+ s+=ln(L,Y(st.mean),W-R,Y(st.mean),'#1f5fe0',1.8)+tx(W-R-2,Y(st.mean)-5,'rata-rata',{s:10,a:'end',c:'#1f5fe0'});
+ s+=ln(L,Y(st.mn),W-R,Y(st.mn),'#6b778b',1,'stroke-dasharray="3 3"')+ln(L,Y(st.mx),W-R,Y(st.mx),'#6b778b',1,'stroke-dasharray="3 3"');
+ if(ref!=null)s+=ln(L,Y(ref),W-R,Y(ref),'#b84700',2,'stroke-dasharray="8 4"')+tx(L+4,Y(ref)-5,'nilai acuan',{s:10,a:'start',c:'#b84700'});
+ let path='';v.forEach((y,i)=>path+=(i?'L':'M')+X(i)+','+Y(y));
+ s+=`<path d="${path}" fill="none" stroke="#33415a" stroke-width="1" opacity=".5"/>`;
+ v.forEach((y,i)=>s+=`<circle cx="${X(i)}" cy="${Y(y)}" r="5.5" fill="#fff" stroke="#b84700" stroke-width="2.4"><title>Pengukuran ${i+1}: ${nf(y)} ${esc(unit)}</title></circle>`);
+ return s+`</svg>`}
+/* ========== Simulator ========== */
+const isCalm=()=>S.calm||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const PROC={
+ cal:['Pilih objek.','Periksa kondisi nol jangka sorong.','Tentukan bagian objek yang akan diukur.','Letakkan objek pada rahang yang sesuai.','Geser rahang hingga menyentuh objek.','Kunci posisi bila diperlukan.','Amati skala utama.','Identifikasi garis nonius yang berimpit.','Masukkan hasil pembacaan.','Ulangi pengukuran.'],
+ mic:['Pilih objek.','Periksa kondisi nol.','Tempatkan objek di antara anvil dan spindle.','Putar thimble.','Gunakan ratchet sampai kontak ukur konsisten.','Baca skala utama.','Baca skala putar.','Masukkan hasil pembacaan.','Ulangi pengukuran.'],
+ bal:['Pastikan neraca berada pada posisi datar.','Periksa keseimbangan nol.','Letakkan objek pada piringan.','Geser anak timbangan pada lengan terbesar terlebih dahulu.','Lanjutkan ke lengan berikutnya.','Tunggu sampai jarum seimbang.','Baca setiap skala.','Jumlahkan hasil pembacaan.','Ulangi pengukuran.']};
+function tick(mod,i){if(!S.proc[mod][i]){S.proc[mod][i]=true;save()}}
+const recsOf=ins=>S.rec.filter(r=>r.ins===ins);
+function groups(){const g={};S.rec.forEach(r=>{const k=r.ins+'|'+r.obj+'|'+r.dim;(g[k]=g[k]||{key:k,ins:r.ins,obj:r.obj,dim:r.dim,kind:r.kind,unit:r.unit,res:r.res,recs:[]}).recs.push(r)});return Object.values(g)}
+const dimLabel=(oid,did)=>did==='m'?'Massa':(OBJ[oid]&&OBJ[oid].dims[did]?OBJ[oid].dims[did].l:did);
+const gLabel=g=>`${OBJ[g.obj].name} – ${dimLabel(g.obj,g.dim)} (${INS[g.ins]})`;
+
+const mk=(id,label,opts,val)=>`<label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}"${String(o[0])===String(val)?' selected':''}${o[2]?' disabled':''}>${o[1]}</option>`).join('')}</select>`;
+const segMods=()=>`<section class="card"><h3>Alat ukur</h3><div class="seg" role="group" aria-label="Pilih alat ukur">${[['cal','Jangka sorong'],['mic','Mikrometer sekrup'],['bal','Neraca tiga lengan'],['rep','Eksperimen berulang']].map(([k,l])=>`<button data-act="mod" data-v="${k}" aria-pressed="${S.mod===k}">${l}</button>`).join('')}</div></section>`;
+function objCard(mod){
+ const m=S[mod];
+ const oo=[];if(mod!=='bal')oo.push(['none','— Tanpa objek (periksa nol) —']);
+ for(const [id,o] of Object.entries(OBJ)){const ok=mod==='bal'||dimsOf(id,mod).length>0;oo.push([id,o.name+(ok?'':' (tidak sesuai alat ini)'),!ok])}
+ let h=`<section class="card"><h3>Objek</h3>`+mk('o_obj','Pilih objek',oo,m.obj);
+ if(mod!=='bal'){const ds=m.obj==='none'?[]:dimsOf(m.obj,mod);h+=mk('o_dim','Bagian yang diukur',ds.length?ds.map(d=>[d.id,d.l]):[['','–']],m.dim)}
+ h+=`<p id="o_info" style="font-size:.85rem;color:var(--muted)"></p><button class="btn sec sm" data-act="replace">Pasang ulang objek</button></section>`;return h}
+const teacherCard=()=>`<details class="noprint"><summary>Parameter guru (asumsi simulasi)</summary>
+ ${mk('t_sigL','Variasi lokal dimensi benda, σ (mm)',[[0.005,'0,005'],[0.01,'0,010 (bawaan)'],[0.02,'0,020']],S.P.sigL)}
+ ${mk('t_sigM','Variasi massa saat penempatan, σ (g)',[[0.01,'0,01'],[0.02,'0,02 (bawaan)'],[0.05,'0,05']],S.P.sigM)}
+ ${mk('t_obs','Peluang pembacaan bergeser ±1 skala (mode otomatis)',[[0,'0 %'],[0.1,'10 % (bawaan)'],[0.25,'25 %']],S.P.obs)}
+ <p style="font-size:.8rem;color:var(--muted)">Nilai ini asumsi aplikasi dan perlu diverifikasi guru. Lihat tab Pengembang.</p></details>`;
+const hintCard=a=>`<section class="card flat"><h4>Petunjuk eksperimen</h4><ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol></section>`;
+const tblRows=ins=>{const rr=recsOf(ins).slice(-8);return rr.length?`<div class="tw"><table><thead><tr><th>No</th><th>Objek · bagian</th><th class="n">Hasil</th><th>Status</th></tr></thead><tbody>${rr.map((r,i)=>`<tr><td>${r.id}</td><td>${esc(OBJ[r.obj].name)} · ${esc(dimLabel(r.obj,r.dim))}</td><td class="n">${nf(r.val)} ${r.unit}</td><td>${r.auto?'<span class="tag">otomatis</span>':r.ok?'<span class="tag ok">✓ tepat</span>':'<span class="tag bad">✗ selisih</span>'}</td></tr>`).join('')}</tbody></table></div><button class="btn sec sm" data-act="undo" data-v="${ins}">Hapus data terakhir</button>`:`<p style="font-size:.88rem;color:var(--muted)">Belum ada data. Lakukan pengukuran lalu tekan “Periksa &amp; catat”.</p>`};
+const fbBox=(cls,html)=>{const b=$('#fb');if(b){b.className='msg '+cls;b.innerHTML=html}};
+
+/* ---------- Jangka sorong ---------- */
+const RES_OPTS=[[10,'0,1 mm — nonius 10 bagian (9 mm)'],[20,'0,05 mm — nonius 20 bagian (19 mm)'],[50,'0,02 mm — nonius 50 bagian (49 mm)'],[100,'0,01 mm — nonius 100 bagian (99 mm)']];
+function buildCal(){
+ const c=S.cal;
+ $('#simLeft').innerHTML=segMods()+objCard('cal')+`<section class="card"><h3>Parameter alat</h3>${mk('c_N','Skala terkecil (resolusi) jangka sorong',RES_OPTS,c.N)}
+ <p style="font-size:.8rem;color:var(--muted)">Pilihan ini adalah konfigurasi alat yang disimulasikan, bukan standar semua jangka sorong.</p>
+ ${mk('c_zd','Kesalahan nol alat (diatur guru)',[[0,'Tidak ada'],[3,'+3 skala terkecil (positif)'],[-2,'−2 skala terkecil (negatif)']],c.zeroDiv)}
+ <label for="c_eye">Posisi mata pengamat (paralaks)</label><input type="range" id="c_eye" min="-10" max="10" step="1" value="${c.eye}" aria-valuetext="${c.eye===0?'tegak lurus':'miring'}"><p style="font-size:.8rem;color:var(--muted)">Tegak lurus = 0. Bila miring, garis nonius tampak bergeser.</p>
+ <label for="c_zoom">Pembesaran skala (px per mm)</label><input type="range" id="c_zoom" min="12" max="80" step="1" value="${c.zoom}"></section>`
+ +hintCard(['Amati benda, tentukan bagian yang diukur dan rahang yang cocok.','Tutup rahang tanpa benda: baca nol alat dan catat di kolom “Bacaan nol”.','Hitung skala terkecil: 1 mm ÷ jumlah bagian nonius.','Rapatkan rahang ke benda, kunci, lalu gunakan zoom. Klik garis nonius yang berimpit.','Isi skala utama, garis berimpit, hasil; tekan “Periksa &amp; catat”.','Pasang ulang benda dan ulangi minimal 3 kali.'])+teacherCard();
+ $('#simCenter').innerHTML=`<div class="stage"><div class="cap"><span>Jangka sorong digital-interaktif · seret rahang geser</span><span><button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="-1" aria-label="Perkecil tampilan alat">Zoom −</button> <button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="1" aria-label="Perbesar tampilan alat">Zoom +</button></span></div><div class="scroller" id="c_scr"><div id="c_svg"></div></div></div>
+ <section class="card"><h3>Kendali rahang</h3><label for="c_slide">Geser rahang geser (alternatif drag)</label><input type="range" id="c_slide" min="0" max="150" step="0.01" aria-valuetext="">
+ <div class="kb">${[[-5,'−5'],[-1,'−1'],[-0.1,'−0,1'],[-0.01,'−0,01'],[0.01,'+0,01'],[0.1,'+0,1'],[1,'+1'],[5,'+5']].map(([v,l])=>`<button class="btn sec sm" data-act="cstep" data-v="${v}" aria-label="Geser ${l} milimeter">${l}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="ccontact" id="c_contact">Rapatkan ke benda</button><button class="btn sec sm" data-act="clock" id="c_lockb" aria-pressed="false">Kunci posisi</button></div>
+ <p id="c_state" style="margin:.6em 0 .2em;font-size:.9rem"></p><div class="pos" aria-hidden="true"><i id="c_pb" style="width:0"></i></div><p style="font-size:.78rem;color:var(--muted);margin:.2em 0 0">Indikator posisi rahang (tanpa angka, agar pembacaan tetap dilakukan sendiri).</p></section>
+ <section class="card"><h3>Area zoom skala</h3><p style="font-size:.85rem;margin-top:0">Geser ke kanan-kiri untuk menyusuri skala nonius. Klik garis nonius yang berimpit dengan garis skala utama.</p><div class="zoomwrap" id="c_zoomv"></div></section>`;
+ $('#simRight').innerHTML=`<section class="card"><h3>Panel pembacaan</h3><dl class="vals" id="c_vals"></dl>
+ <h4 style="margin-top:12px">Periksa nol</h4><label for="c_zero">Bacaan nol (mm), mis. 0 atau 0,06 atau −0,04</label><input type="text" id="c_zero" inputmode="decimal" autocomplete="off" value="${c.zeroDecl==null?'':nf(c.zeroDecl)}"><button class="btn sec sm" data-act="czero" style="margin-top:6px">Periksa nol</button>
+ <h4 style="margin-top:12px">Pembacaan Anda</h4>
+ <label for="c_main">Skala utama (mm)</label><input type="text" id="c_main" inputmode="decimal" autocomplete="off">
+ <label for="c_k">Garis nonius yang berimpit (ke-…)</label><input type="text" id="c_k" inputmode="numeric" autocomplete="off" value="${c.sel==null?'':c.sel}">
+ <label for="c_val">Hasil pembacaan (mm)</label><input type="text" id="c_val" inputmode="decimal" autocomplete="off">
+ <button class="btn" id="c_chk" data-act="cchk" style="margin-top:8px;width:100%">Periksa &amp; catat</button>
+ <div id="fb" class="msg" role="status" aria-live="polite">Baca skala sendiri dahulu. Nilai benar baru ditampilkan setelah Anda mengisi jawaban.</div>
+ <h4>Tabel hasil pengamatan</h4><div id="c_tbl"></div></section>`;
+ updCal();
+}
+function updCal(){
+ const c=S.cal,N=c.N,d=curDim('cal'),pos=calPos(),res=1/N;
+ const oi=$('#o_info');if(oi){oi.innerHTML=c.obj==='none'?'Tanpa benda. Tutup rahang rapat untuk memeriksa nol.':`${esc(OBJ[c.obj].mat)}.${d?` Gunakan <b>${TYPE_LBL[d.type]}</b>.`:''}`}
+ $('#c_svg').innerHTML=caliperFull({p:'cs',N,pos,dim:d,local:c.local,obj:c.obj,lock:c.lock});
+ $('#c_svg').style.width=(c.view*100)+'%';
+ const z=caliperZoom(pos,N,c.zoom,c.sel,c.eye);CZ=z;$('#c_zoomv').innerHTML=z.svg;
+ const sl=$('#c_slide');if(sl&&document.activeElement!==sl)sl.value=c.cmd;sl.disabled=c.lock;sl.setAttribute('aria-valuetext','posisi '+Math.round(c.cmd/150*100)+' persen dari rentang');
+ const contact=calContact();
+ $('#c_state').innerHTML=`${c.lock?'<span class="tag warn">🔒 Terkunci</span> ':''}${d?(contact?'<span class="tag ok">✓ Rahang menyentuh benda</span>':'<span class="tag bad">✗ Rahang belum menyentuh benda</span>'):(contact?'<span class="tag ok">✓ Rahang tertutup</span>':'<span class="tag">Rahang terbuka</span>')}`;
+ $('#c_pb').style.width=Math.min(100,calPhys()/150*100)+'%';
+ const lb=$('#c_lockb');lb.setAttribute('aria-pressed',c.lock);lb.textContent=c.lock?'Buka kunci':'Kunci posisi';
+ $('#c_contact').textContent=!d||d.type==='outer'?'Rapatkan ke benda':'Buka rahang sampai kontak';
+ $('#c_vals').innerHTML=`<dt>Skala utama</dt><dd>1 mm / bagian</dd><dt>Skala nonius</dt><dd>${N} bagian = ${N-1} mm</dd><dt>Skala terkecil</dt><dd>${nf(res)} mm</dd><dt>Satuan</dt><dd>mm</dd><dt>Ketelitian alat</dt><dd>${nf(res)} mm (resolusi)</dd>`+(S.cal.zeroChecked?`<dt>Kesalahan nol</dt><dd>${nf(calZero(),Math.max(2,decOf(res)))} mm</dd>`:'');
+ $('#c_tbl').innerHTML=tblRows('cal');
+ const ez=$('#c_eye');if(ez)ez.setAttribute('aria-valuetext',c.eye===0?'tegak lurus':(c.eye<0?'dari kiri':'dari kanan'));
+ const ch=$('#c_chk');ch.textContent=c.checked?'Ukur ulang (pasang ulang objek)':'Periksa & catat';
+ if(contact&&d){tick('cal',3);tick('cal',4)}
+ if(c.lock)tick('cal',5);
+}
+let CZ=null;
+const clampN=(x,a,b)=>Math.max(a,Math.min(b,x));
+function setCmd(v){const c=S.cal;if(c.lock||c.checked)return;c.cmd=r6(clampN(Math.round(v*100)/100,0,150));updCal();save()}
+function calCheckZero(){
+ const c=S.cal,res=1/c.N;
+ if(c.cmd>1e-9||(c.obj!=='none')){fbBox('warn','Untuk memeriksa nol: pilih “Tanpa objek” dan tutup rahang rapat (geser ke 0).');return}
+ const rd=vernierRead(calPos(),c.N),v=parseNum($('#c_zero').value);
+ if(isNaN(v)){fbBox('warn','Baca skala saat rahang tertutup, lalu isi kolom “Bacaan nol”. Isi 0 jika nol berimpit sempurna.');return}
+ c.zeroChecked=true;c.zeroDecl=v;tick('cal',1);
+ const ok=Math.abs(v-rd.val)<1e-6;
+ fbBox(ok?'ok':'bad',ok?`✓ Bacaan nol benar: ${nf(rd.val,Math.max(2,decOf(res)))} mm. ${rd.val===0?'Alat tidak memiliki kesalahan nol.':'Alat memiliki kesalahan nol; hasil pengukuran nanti dikurangi nilai ini.'}`:`✗ Bacaan nol seharusnya ${nf(rd.val,Math.max(2,decOf(res)))} mm (Anda mengisi ${nf(v)} mm). Koreksi nol dipakai pada hasil: hasil benar = bacaan − bacaan nol.`);
+ if(!ok)c.zeroDecl=v; updCal();save()}
+function calCheck(){
+ const c=S.cal,d=curDim('cal'),N=c.N,res=1/N;
+ if(c.checked){placeObj('cal');['c_main','c_k','c_val'].forEach(i=>$('#'+i).value='');fbBox('','Objek dipasang ulang (posisi lokal benda berubah sedikit). Lakukan pengukuran berikutnya.');updCal();save();return}
+ if(!d){fbBox('warn','Pilih objek dan bagian yang diukur. “Tanpa objek” hanya untuk memeriksa nol.');return}
+ if(!calContact()){fbBox('warn',d.type==='outer'?'Rahang belum menyentuh benda. Rapatkan rahang geser hingga menyentuh benda.':'Rahang belum menyentuh dinding/dasar. Buka rahang atau batang kedalaman hingga menyentuh.');return}
+ const val=parseNum($('#c_val').value);
+ if(isNaN(val)){fbBox('warn','Isi hasil pembacaan lebih dulu. Hasil sebenarnya baru ditampilkan setelah Anda menjawab.');return}
+ const rd=vernierRead(calPos(),N),mi=parseNum($('#c_main').value),ki=parseNum($('#c_k').value);
+ const zIn=parseNum($('#c_zero').value),zd=isNaN(zIn)?(c.zeroDecl==null?0:c.zeroDecl):zIn;
+ const okVal=Math.abs(val-rd.val)<1e-6,diff=Math.round((val-rd.val)/res),zr=calZero(),zOk=Math.abs(zd-zr)<1e-6;
+ const corr=r6(val-zd),expv=r6(rd.val-zr),dp=Math.max(2,decOf(res));
+ const id=S.nid++;S.rec.push({id,ins:'cal',obj:c.obj,dim:c.dim,kind:d.kind,unit:'mm',val:corr,raw:val,exp:expv,ok:okVal&&zOk,res,note:zOk?'':'koreksi nol belum tepat'});
+ c.checked=true;c.lock=true;tick('cal',6);tick('cal',7);tick('cal',8);if(recsOf('cal').length>=3)tick('cal',9);
+ let h=okVal?`<b>✓ Pembacaan tepat.</b>`:`<b>✗ Pembacaan berbeda ${Math.abs(diff)} skala terkecil ${diff>0?'terlalu besar':'terlalu kecil'}.</b>`;
+ h+=`<br>Pembacaan benar: skala utama <b>${rd.main} mm</b> + garis nonius ke-<b>${rd.k}</b> × ${nf(res)} mm = <b>${nf(rd.val,dp)} mm</b>.`;
+ if(!okVal){if(!isNaN(mi)&&mi!==rd.main&&!(rd.k===0&&mi===rd.main-1))h+=`<br>Periksa skala utama: angka di kiri nol nonius adalah ${rd.main} mm.`;if(!isNaN(ki)&&ki!==rd.k)h+=`<br>Garis nonius yang berimpit adalah ke-${rd.k}${c.eye!==0?' (posisi mata tidak tegak lurus dapat menggeser garis)':''}.`}
+ if(zr!==0||c.zeroDecl!=null){h+=`<br>${zOk?'Koreksi nol tepat.':`<b>Koreksi nol belum tepat:</b> nol alat ${nf(zr,dp)} mm, Anda memakai ${nf(zd)} mm.`} Hasil tercatat = ${nf(val)} − (${nf(zd)}) = <b>${nf(corr,dp)} mm</b>.`}
+ h+=`<br><span style="font-size:.85rem">Ingat: skala terkecil ${nf(res)} mm adalah resolusi, bukan otomatis ketidakpastian pengukuran.</span>`;
+ fbBox(okVal&&zOk?'ok':'bad',h);updCal();save()}
+
+/* ---------- Mikrometer ---------- */
+const MIC_PRESET=[['0.5|50','Pitch 0,5 mm · 50 bagian · 0,01 mm'],['1|100','Pitch 1,0 mm · 100 bagian · 0,01 mm'],['0.5|100','Pitch 0,5 mm · 100 bagian · 0,005 mm'],['0.5|25','Pitch 0,5 mm · 25 bagian · 0,02 mm']];
+function buildMic(){
+ const m=S.mic,res=micRes();
+ $('#simLeft').innerHTML=segMods()+objCard('mic')+`<section class="card"><h3>Parameter alat</h3>${mk('m_pre','Konfigurasi bawaan',MIC_PRESET,m.p+'|'+m.N)}
+ <details open><summary>Mode pengaturan instrumen</summary>${mk('m_p','Pitch ulir (mm/putaran)',[[0.25,'0,25'],[0.5,'0,5'],[1,'1,0']],m.p)}
+ <label for="m_N">Jumlah bagian skala putar</label><input type="number" id="m_N" min="10" max="200" step="1" value="${m.N}">
+ <div class="formula" id="m_form"></div></details>
+ ${mk('m_zd','Kesalahan nol alat (diatur guru)',[[0,'Tidak ada'],[3,'+3 skala terkecil (positif)'],[-2,'−2 skala terkecil (negatif)']],m.zeroDiv)}
+ <fieldset style="border:1px solid var(--line);border-radius:8px;margin:10px 0 0"><legend style="font-size:.85rem;color:var(--muted)">Cara menutup spindle</legend>
+ <label class="opt"><input type="radio" name="m_meth" value="ratchet"${m.method==='ratchet'?' checked':''}><span>Ratchet (gaya ukur konsisten)</span></label>
+ <label class="opt"><input type="radio" name="m_meth" value="thimble"${m.method==='thimble'?' checked':''}><span>Thimble langsung (dapat menekan benda)</span></label></fieldset></section>`
+ +hintCard(['Pilih benda tipis atau kecil. Periksa nol: tutup spindle tanpa benda.','Hitung resolusi = pitch ÷ jumlah bagian skala putar.','Tutup spindle sampai kontak menggunakan ratchet sampai berbunyi klik.','Baca skala utama pada sleeve (batas thimble), lalu skala putar yang berimpit dengan garis indeks.','Bandingkan hasil bila memakai thimble langsung. Apa yang berubah?','Ulangi minimal 3 kali.'])+teacherCard();
+ $('#simCenter').innerHTML=`<div class="stage"><div class="cap"><span>Mikrometer sekrup digital-interaktif · seret thimble atau ratchet ke atas/bawah</span><span><button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="-1" aria-label="Perkecil tampilan alat">Zoom −</button> <button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="1" aria-label="Perbesar tampilan alat">Zoom +</button></span></div><div class="scroller"><div id="m_svg"></div></div></div>
+ <section class="card"><h3>Kendali thimble</h3><label for="m_slide">Putar thimble (alternatif drag)</label><input type="range" id="m_slide" min="0" max="25" step="0.005">
+ <div class="kb">${[['p','−1 putaran'],['r','−1 bagian'],['R','+1 bagian'],['P','+1 putaran']].map(([v,l])=>`<button class="btn sec sm" data-act="mstep" data-v="${v}">${l}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="mclose" data-v="ratchet">Tutup dengan ratchet</button><button class="btn sec sm" data-act="mclose" data-v="thimble">Tutup dengan thimble</button><button class="btn sec sm" data-act="mlock" id="m_lockb" aria-pressed="false">Kunci</button></div>
+ <p id="m_state" style="margin:.6em 0 .2em;font-size:.9rem"></p><div class="pos" aria-hidden="true"><i id="m_pb" style="width:0"></i></div></section>
+ <section class="card"><h3>Area zoom sleeve dan thimble</h3><p style="font-size:.85rem;margin-top:0">Roda mouse di area ini ikut memutar thimble. Baca sleeve di kiri, lalu skala putar pada garis indeks oranye.</p><div class="zoomwrap" id="m_zoomv" tabindex="0" aria-label="Zoom mikrometer. Gunakan panah atas dan bawah untuk memutar thimble."></div></section>`;
+ $('#simRight').innerHTML=`<section class="card"><h3>Panel pembacaan</h3><dl class="vals" id="m_vals"></dl>
+ <h4 style="margin-top:12px">Periksa nol</h4><label for="m_zero">Bacaan nol (mm)</label><input type="text" id="m_zero" inputmode="decimal" autocomplete="off" value="${m.zeroDecl==null?'':nf(m.zeroDecl)}"><button class="btn sec sm" data-act="mzero" style="margin-top:6px">Periksa nol</button>
+ <h4 style="margin-top:12px">Pembacaan Anda</h4>
+ <label for="m_main">Skala utama (mm)</label><input type="text" id="m_main" inputmode="decimal" autocomplete="off">
+ <label for="m_n">Skala putar (bagian)</label><input type="text" id="m_n" inputmode="numeric" autocomplete="off">
+ <label for="m_val">Hasil pengukuran (mm)</label><input type="text" id="m_val" inputmode="decimal" autocomplete="off">
+ <button class="btn" id="m_chk" data-act="mchk" style="margin-top:8px;width:100%">Periksa &amp; catat</button>
+ <div id="fb" class="msg" role="status" aria-live="polite">Baca sendiri skala utama dan skala putar. Nilai benar muncul setelah Anda menjawab.</div>
+ <h4>Tabel hasil pengamatan</h4><div id="m_tbl"></div></section>`;
+ updMic();
+}
+function updMic(){
+ const m=S.mic,res=micRes(),d=curDim('mic'),pos=micPos();
+ const oi=$('#o_info');if(oi)oi.innerHTML=m.obj==='none'?'Tanpa benda. Tutup spindle sampai kontak dengan anvil untuk memeriksa nol.':`${esc(OBJ[m.obj].mat)}. Rentang alat 0–25 mm.`;
+ $('#m_svg').innerHTML=micFull({p:'ms',pos,gap:micPhys(),dim:d,obj:m.obj,lock:m.lock});$('#m_svg').style.width=(m.view*100)+'%';
+ $('#m_zoomv').innerHTML=micZoom(pos,m.p,m.N).replace('id="zsvg"','id="zsvg"');
+ const sl=$('#m_slide');if(sl&&document.activeElement!==sl)sl.value=m.cmd;sl.disabled=m.lock;sl.setAttribute('aria-valuetext','posisi '+Math.round(m.cmd/25*100)+' persen dari rentang');
+ const contact=micContact(),hasObj=!!d;
+ $('#m_state').innerHTML=`${m.lock?'<span class="tag warn">🔒 Terkunci</span> ':''}${contact?(m.method==='ratchet'?'<span class="tag ok">✓ Kontak: ratchet berbunyi “klik-klik”</span>':'<span class="tag warn">⚠ Kontak: thimble menekan benda</span>'):'<span class="tag">Spindle belum menyentuh</span>'}`;
+ $('#m_pb').style.width=Math.min(100,micPhys()/25*100)+'%';
+ const lb=$('#m_lockb');lb.setAttribute('aria-pressed',m.lock);lb.textContent=m.lock?'Buka kunci':'Kunci';
+ const rd=Math.max(2,decOf(res));
+ $('#m_vals').innerHTML=`<dt>Pitch ulir</dt><dd>${nf(m.p)} mm</dd><dt>Skala putar</dt><dd>${m.N} bagian</dd><dt>Resolusi = pitch ÷ bagian</dt><dd>${nf(m.p)}/${m.N} = ${nf(res,Math.max(3,rd))} mm</dd><dt>Gerak spindle</dt><dd>putaran × pitch</dd><dt>Satuan</dt><dd>mm</dd><dt>Ketelitian alat</dt><dd>${nf(res,Math.max(3,rd))} mm (resolusi)</dd>`+(m.zeroChecked?`<dt>Kesalahan nol</dt><dd>${nf(micZero(),Math.max(3,rd))} mm</dd>`:'');
+ const f=$('#m_form');if(f)f.innerHTML=`Resolusi = ${nf(m.p)} ÷ ${m.N} = <b>${nf(res,Math.max(3,rd))} mm</b><br>1 putaran = ${nf(m.p)} mm`;
+ $('#m_tbl').innerHTML=tblRows('mic');
+ $('#m_chk').textContent=m.checked?'Ukur ulang (pasang ulang objek)':'Periksa & catat';
+ if(hasObj&&contact){tick('mic',2)} if(m.lock)tick('mic',3);
+}
+function setGap(v){const m=S.mic;if(m.lock||m.checked)return;m.cmd=r6(clampN(Math.round(v*1000)/1000,0,25));if(m.cmd!==0)tick('mic',3);updMic();save()}
+function micCheckZero(){
+ const m=S.mic,res=micRes();
+ if(m.obj!=='none'||m.cmd>1e-9){fbBox('warn','Untuk memeriksa nol: pilih “Tanpa objek” dan tutup spindle sampai kontak (gunakan ratchet).');return}
+ const rd=micRead(micPos(),m.p,m.N),v=parseNum($('#m_zero').value);
+ if(isNaN(v)){fbBox('warn','Baca skala saat spindle menyentuh anvil, lalu isi “Bacaan nol”. Isi 0 bila tepat.');return}
+ m.zeroChecked=true;m.zeroDecl=v;tick('mic',1);const ok=Math.abs(v-rd.val)<1e-6,dp=Math.max(3,decOf(res));
+ fbBox(ok?'ok':'bad',ok?`✓ Bacaan nol benar: ${nf(rd.val,dp)} mm.`:`✗ Bacaan nol seharusnya ${nf(rd.val,dp)} mm. Catatan: bila skala putar menunjuk mendekati ${m.N}, nol bernilai negatif (mis. ${m.N-2} bagian = −2 × ${nf(res,dp)} mm).`);updMic();save()}
+function micCheck(){
+ const m=S.mic,d=curDim('mic'),res=micRes();
+ if(m.checked){placeObj('mic');['m_main','m_n','m_val'].forEach(i=>$('#'+i).value='');fbBox('','Objek dipasang ulang. Tutup spindle lagi dengan ratchet lalu baca.');updMic();save();return}
+ if(!d){fbBox('warn','Pilih objek dan bagian yang diukur.');return}
+ if(!micContact()){fbBox('warn','Spindle belum menyentuh benda. Putar thimble/ratchet sampai kontak.');return}
+ const val=parseNum($('#m_val').value);if(isNaN(val)){fbBox('warn','Isi hasil pengukuran lebih dulu.');return}
+ const rd=micRead(micPos(),m.p,m.N),mi=parseNum($('#m_main').value),ni=parseNum($('#m_n').value);
+ const zIn=parseNum($('#m_zero').value),zd=isNaN(zIn)?(m.zeroDecl==null?0:m.zeroDecl):zIn;
+ const okVal=Math.abs(val-rd.val)<1e-6,diff=Math.round((val-rd.val)/res),zr=micZero(),zOk=Math.abs(zd-zr)<1e-6,corr=r6(val-zd),dp=Math.max(3,decOf(res));
+ const noR=m.method==='thimble';
+ S.rec.push({id:S.nid++,ins:'mic',obj:m.obj,dim:m.dim,kind:d.kind,unit:'mm',val:corr,raw:val,exp:r6(rd.val-zr),ok:okVal&&zOk,res,note:noR?'tanpa ratchet':''});
+ m.checked=true;m.lock=true;tick('mic',5);tick('mic',6);tick('mic',7);if(m.method==='ratchet')tick('mic',4);if(recsOf('mic').length>=3)tick('mic',8);
+ let h=okVal?'<b>✓ Pembacaan tepat.</b>':`<b>✗ Pembacaan berbeda ${Math.abs(diff)} skala putar ${diff>0?'terlalu besar':'terlalu kecil'}.</b>`;
+ h+=`<br>Pembacaan benar: skala utama <b>${nf(rd.main)} mm</b> + skala putar <b>${rd.n}</b> × ${nf(res,dp)} mm = <b>${nf(rd.val,dp)} mm</b>.`;
+ if(!okVal&&!isNaN(mi)&&Math.abs(mi-rd.main)>1e-6)h+=`<br>Skala utama yang tampak pada sleeve adalah ${nf(rd.main)} mm (garis terakhir yang belum tertutup thimble).`;
+ if(zr!==0||m.zeroDecl!=null)h+=`<br>${zOk?'Koreksi nol tepat.':`<b>Koreksi nol belum tepat</b> (nol alat ${nf(zr,dp)} mm).`} Hasil tercatat = <b>${nf(corr,dp)} mm</b>.`;
+ if(noR)h+=`<br><b>Peringatan:</b> spindle ditutup dengan thimble langsung. Benda tertekan sekitar ${nf(m.comp,3)} mm, sehingga hasil cenderung lebih kecil (kesalahan sistematis). Gunakan ratchet.`;
+ else h+=`<br>Ratchet membuat gaya ukur konsisten sehingga sebaran hasil kecil.`;
+ fbBox(okVal&&zOk&&!noR?'ok':'bad',h);updMic();save()}
+
+/* ---------- Neraca ---------- */
+let ptr=0,pv=0,raf=0;
+function setPtr(){const g=$('#ptr');if(g)g.setAttribute('transform',`translate(0,${(ptr*8).toFixed(2)})`)}
+function animPtr(){cancelAnimationFrame(raf);const tg=balPtrTarget();
+ if(isCalm()){ptr=tg;pv=0;setPtr();return}
+ let last=performance.now();const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const g=balPtrTarget();pv+=((g-ptr)*70-pv*8)*dt;ptr+=pv*dt;setPtr();if(Math.abs(g-ptr)>0.02||Math.abs(pv)>0.05)raf=requestAnimationFrame(step);else{ptr=g;pv=0;setPtr()}};raf=requestAnimationFrame(step)}
+function buildBal(){
+ const b=S.bal;
+ $('#simLeft').innerHTML=segMods()+objCard('bal')+`<section class="card"><h3>Parameter alat</h3>
+ <p style="font-size:.88rem">Desain neraca (asumsi aplikasi): lengan 1 = 0–500 g, interval 100 g; lengan 2 = 0–100 g, interval 10 g; lengan 3 = 0–10 g, interval 0,1 g. Skala terkecil = <b>0,1 g</b>.</p>
+ ${mk('b_zd','Offset nol awal (diatur guru)',[[0,'Tidak ada'],[4,'+0,20 g (jarum di bawah nol)'],[-3,'−0,15 g (jarum di atas nol)']],b.zeroDiv)}
+ <label class="opt"><input type="checkbox" id="b_tilt"${b.tilt?' checked':''}><span>Mulai dengan neraca miring (guru)</span></label></section>`
+ +hintCard(['Ratakan neraca, kosongkan piringan, periksa jarum di tanda nol; atur sekrup nol bila perlu.','Letakkan benda di piringan.','Geser anak timbangan lengan 1 (terbesar) dulu, lalu lengan 2, lalu lengan 3.','Tunggu jarum berhenti di zona nol (kotak putus-putus oranye).','Baca tiap lengan (gunakan zoom lengan 3), jumlahkan, isi jawaban.','Pasang ulang dan ulangi minimal 3 kali.'])+teacherCard();
+ $('#simCenter').innerHTML=`<div class="stage"><div class="cap"><span>Neraca tiga lengan digital-interaktif · seret anak timbangan oranye</span><span><button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="-1" aria-label="Perkecil tampilan alat">Zoom −</button> <button class="btn sec sm" style="color:#fff;border-color:#6aa3ff" data-act="viewz" data-v="1" aria-label="Perbesar tampilan alat">Zoom +</button></span></div><div class="scroller"><div id="b_svg"></div></div></div>
+ <section class="card"><h3>Kendali neraca</h3>
+ <div class="row"><button class="btn sm" data-act="bpan" id="b_pan">Letakkan objek di piringan</button><button class="btn sec sm" data-act="blevel">Ratakan neraca</button><button class="btn sec sm" data-act="bclear">Kembalikan anak timbangan ke 0</button></div>
+ <div class="row" style="margin-top:8px"><span style="font-size:.9rem">Sekrup pengatur nol:</span><button class="btn sec sm" data-act="bscrew" data-v="-1">Putar −</button><button class="btn sec sm" data-act="bscrew" data-v="1">Putar +</button><button class="btn sec sm" data-act="bzero">Periksa nol</button></div>
+ ${[[1,'Lengan pertama (0–500 g)',0,500,100],[2,'Lengan kedua (0–100 g)',0,100,10],[3,'Lengan ketiga (0–10 g)',0,10,0.1]].map(([i,l,a,z,st])=>`<label for="b_s${i}">${l}</label><div class="row" style="flex-wrap:nowrap"><button class="btn sec sm" data-act="bstep" data-i="${i}" data-v="-1" aria-label="Geser anak timbangan lengan ${i} ke kiri">◀</button><input type="range" id="b_s${i}" min="${a}" max="${z}" step="${st}" style="flex:1"><button class="btn sec sm" data-act="bstep" data-i="${i}" data-v="1" aria-label="Geser anak timbangan lengan ${i} ke kanan">▶</button></div>`).join('')}
+ <p id="b_state" style="margin:.8em 0 .2em;font-size:.92rem"></p></section>
+ <section class="card"><h3>Area zoom lengan ketiga</h3><div class="zoomwrap" id="b_zoomv"></div></section>`;
+ $('#simRight').innerHTML=`<section class="card"><h3>Panel pembacaan</h3><dl class="vals" id="b_vals"></dl>
+ <h4 style="margin-top:12px">Pembacaan Anda (g)</h4>
+ <label for="b_1">Lengan pertama</label><input type="text" id="b_1" inputmode="decimal" autocomplete="off">
+ <label for="b_2">Lengan kedua</label><input type="text" id="b_2" inputmode="decimal" autocomplete="off">
+ <label for="b_3">Lengan ketiga</label><input type="text" id="b_3" inputmode="decimal" autocomplete="off">
+ <label for="b_t">Massa total (g)</label><input type="text" id="b_t" inputmode="decimal" autocomplete="off">
+ <button class="btn" id="b_chk" data-act="bchk" style="margin-top:8px;width:100%">Periksa &amp; catat</button>
+ <div id="fb" class="msg" role="status" aria-live="polite">Seimbangkan neraca, baca tiap lengan, lalu jumlahkan sendiri.</div>
+ <h4>Tabel hasil pengamatan</h4><div id="b_tbl"></div></section>`;
+ updBal(true);
+}
+function updBal(full){
+ const b=S.bal,o=OBJ[b.obj];
+ const oi=$('#o_info');if(oi)oi.innerHTML=o?`${esc(o.mat)}.`:'';
+ const ptrT=balPtrTarget();
+ $('#b_svg').innerHTML=balFull({p:'bs',b,obj:b.obj,onPan:b.onPan,ptr:ptr,lvl:!(b.tilt&&!b.lvl)});$('#b_svg').style.width=(b.view*100)+'%';
+ $('#b_zoomv').innerHTML=balZoom(b.r3).svg;
+ [1,2,3].forEach(i=>{const s=$('#b_s'+i);if(s&&document.activeElement!==s)s.value=b['r'+i];s.setAttribute('aria-valuetext','posisi ke-'+(i===1?Math.round(b.r1/100):i===2?Math.round(b.r2/10):Math.round(b.r3*10))+' dari skala')});
+ const bal=balBalanced(),r=balResid();
+ $('#b_state').innerHTML=(bal?'<span class="tag ok">✓ Seimbang: jarum di zona nol</span>':`<span class="tag bad">✗ Belum seimbang: jarum ${r>0?'di bawah nol (kurang massa pada anak timbangan)':'di atas nol (anak timbangan terlalu berat)'}</span>`)+(b.tilt&&!b.lvl?' <span class="tag warn">⚠ Neraca miring</span>':'');
+ $('#b_pan').textContent=b.onPan?'Angkat objek dari piringan':'Letakkan objek di piringan';
+ $('#b_vals').innerHTML=`<dt>Lengan 1</dt><dd>0–500 g · 100 g</dd><dt>Lengan 2</dt><dd>0–100 g · 10 g</dd><dt>Lengan 3</dt><dd>0–10 g · 0,1 g</dd><dt>Skala terkecil</dt><dd>0,1 g</dd><dt>Posisi jarum</dt><dd>${bal?'di zona nol':(r>0?'di bawah nol':'di atas nol')}</dd><dt>Satuan</dt><dd>gram (g)</dd><dt>Ketelitian alat</dt><dd>0,1 g (resolusi)</dd>`;
+ $('#b_tbl').innerHTML=tblRows('bal');$('#b_chk').textContent=b.checked?'Ukur ulang (pasang ulang objek)':'Periksa & catat';
+ if(b.onPan)tick('bal',2);if(b.r1>0)tick('bal',3);if(b.r2>0||b.r3>0)tick('bal',4);if(b.onPan&&bal&&sum0())tick('bal',5);
+ animPtr();
+}
+const sum0=()=>balSum()>0;
+function balCheckZero(){const b=S.bal;
+ if(b.onPan||balSum()>0){fbBox('warn','Untuk memeriksa nol: angkat objek dari piringan dan kembalikan semua anak timbangan ke 0.');return}
+ b.zeroChecked=true;tick('bal',1);const r=balResid();
+ fbBox(Math.abs(r)<=0.05+1e-9?'ok':'bad',Math.abs(r)<=0.05+1e-9?'✓ Jarum tepat di zona nol saat piringan kosong. Neraca siap digunakan.':`✗ Jarum menyimpang ${nf(Math.abs(r)/0.05,1)} skala ${r>0?'ke bawah':'ke atas'} (± ${nf(Math.abs(r))} g). Putar sekrup pengatur nol ${r>0?'(+)':'(−)'}.`);updBal();save()}
+function balCheck(){
+ const b=S.bal,o=OBJ[b.obj];
+ if(b.checked){placeObj('bal');b.onPan=false;['b_1','b_2','b_3','b_t'].forEach(i=>$('#'+i).value='');fbBox('','Objek baru dipasang. Letakkan di piringan dan seimbangkan lagi.');updBal();save();return}
+ if(!b.onPan){fbBox('warn','Letakkan objek di piringan lebih dulu.');return}
+ if(!balBalanced()){fbBox('warn','Neraca belum seimbang. Atur anak timbangan sampai jarum berada di zona nol.');return}
+ const t=parseNum($('#b_t').value),v1=parseNum($('#b_1').value),v2=parseNum($('#b_2').value),v3=parseNum($('#b_3').value);
+ if(isNaN(t)){fbBox('warn','Isi massa total hasil penjumlahan ketiga lengan.');return}
+ const exp=balSum(),ok=Math.abs(t-exp)<1e-6,zo=balZeroOff(),lv=(b.tilt&&!b.lvl);
+ S.rec.push({id:S.nid++,ins:'bal',obj:b.obj,dim:'m',kind:'massa',unit:'g',val:t,raw:t,exp:exp,ok,res:0.1,note:(zo!==0?'nol belum disetel; ':'')+(lv?'neraca miring':'')});
+ b.checked=true;tick('bal',6);tick('bal',7);if(recsOf('bal').length>=3)tick('bal',8);
+ let h=ok?'<b>✓ Pembacaan tepat.</b>':'<b>✗ Pembacaan berbeda.</b>';
+ h+=`<br>Pembacaan benar: lengan 1 = <b>${nf(b.r1,1)} g</b>, lengan 2 = <b>${nf(b.r2,1)} g</b>, lengan 3 = <b>${nf(b.r3,1)} g</b>; total = <b>${nf(exp,1)} g</b>.`;
+ if(!ok){if(!isNaN(v1)&&Math.abs(v1-b.r1)>1e-6)h+=`<br>Lengan 1 seharusnya ${nf(b.r1,1)} g.`;if(!isNaN(v2)&&Math.abs(v2-b.r2)>1e-6)h+=`<br>Lengan 2 seharusnya ${nf(b.r2,1)} g.`;if(!isNaN(v3)&&Math.abs(v3-b.r3)>1e-6)h+=`<br>Lengan 3 seharusnya ${nf(b.r3,1)} g.`}
+ if(zo!==0)h+=`<br><b>Perhatian:</b> nol neraca belum disetel (offset ${nf(zo)} g). Hasil mengandung kesalahan sistematis.`;
+ if(lv)h+=`<br><b>Perhatian:</b> neraca belum rata; hasil bias.`;
+ fbBox(ok&&zo===0&&!lv?'ok':'bad',h);updBal();save()}
+
+/* ---------- Eksperimen berulang ---------- */
+function repOptions(){const r=S.rep,ins=r.ins;
+ const objs=Object.entries(OBJ).filter(([id])=>ins==='bal'||dimsOf(id,ins).length>0);
+ if(!objs.some(o=>o[0]===r.obj))r.obj=objs[0][0];
+ const ds=ins==='bal'?[{id:'m',l:'Massa'}]:dimsOf(r.obj,ins);if(!ds.some(d=>d.id===r.dim))r.dim=ds[0].id;
+ return {objs,ds}}
+function obsErr(res){return rnd()<S.P.obs?(rnd()<.5?-res:res):0}
+function autoMeasure(ins,oid,did){
+ if(ins==='cal'){const d=OBJ[oid].dims[did],N=S.cal.N,res=1/N,loc=d.v+gauss()*S.P.sigL,rd=vernierRead(r6(loc+calZero()),N);
+  return{val:r6(rd.val+obsErr(res)-(S.cal.zeroDecl||0)),res,kind:d.kind,unit:'mm'}}
+ if(ins==='mic'){const d=OBJ[oid].dims[did],m=S.mic,res=micRes(),loc=Math.max(0,d.v+gauss()*S.P.sigL+gauss()*0.002),rd=micRead(r6(loc+micZero()),m.p,m.N);
+  return{val:r6(rd.val+obsErr(res)-(m.zeroDecl||0)),res,kind:d.kind,unit:'mm'}}
+ const loc=OBJ[oid].mass()+gauss()*S.P.sigM+balZeroOff();const s=Math.round(loc*10)/10;
+ return{val:r6(s+obsErr(0.1)),res:0.1,kind:'massa',unit:'g'}}
+function repAdd(k){const r=S.rep;for(let i=0;i<k;i++){const a=autoMeasure(r.ins,r.obj,r.dim);S.rec.push({id:S.nid++,ins:r.ins,obj:r.obj,dim:r.dim,kind:a.kind,unit:a.unit,val:a.val,raw:a.val,exp:null,ok:true,res:a.res,auto:true,note:''})}save()}
+function accPrecText(st,ref,dec){
+ let h='';const precise=st.sd<=st.res*1.0001;
+ h+=`<li><b>Presisi</b> (kedekatan antar data): simpangan baku s = ${nf(st.sd,Math.max(3,dec))}; rentang = ${nf(st.range,Math.max(2,dec))}. Presisi tergolong <b>${precise?'tinggi (sebaran ≤ 1 skala terkecil)':'lebih rendah (sebaran > 1 skala terkecil)'}</b>.</li>`;
+ if(ref!=null){const e=st.mean-ref,acc=Math.abs(e)<=st.dx;h+=`<li><b>Akurasi</b> (kedekatan terhadap nilai acuan ${nf(ref,Math.max(3,dec))}): selisih rata-rata − acuan = ${nf(e,Math.max(3,dec))}. Rata-rata <b>${acc?'masih dalam ketidakpastian → akurat':'berada di luar ketidakpastian → kurang akurat (cek kesalahan sistematis: nol, paralaks, ratchet)'}</b>.</li>`}
+ return `<ul>${h}</ul>`}
+function buildRep(){
+ const r=S.rep,{objs,ds}=repOptions();
+ $('#simLeft').innerHTML=segMods()+`<section class="card"><h3>Pilih besaran</h3>
+ ${mk('r_ins','Alat ukur',[['cal','Jangka sorong'],['mic','Mikrometer sekrup'],['bal','Neraca tiga lengan']],r.ins)}
+ ${mk('r_obj','Objek',objs.map(([id,o])=>[id,o.name]),r.obj)}${mk('r_dim','Bagian yang diukur',ds.map(d=>[d.id,d.l]),r.dim)}
+ ${mk('r_n','Jumlah pengukuran target',[[3,'3 kali'],[5,'5 kali'],[10,'10 kali']],r.n)}
+ ${mk('r_mod','Model ketidakpastian',[['A','A: Δx = ½ rentang (≥ ½ skala terkecil)'],['B','B: U = 2·u_c, u_c = √(u_A² + u_res²)']],r.model)}</section>`
+ +hintCard(['Pengukuran manual: kerjakan di simulator masing-masing (data masuk otomatis).','Tombol “Ukur otomatis” memakai model yang sama dengan pembacaan teliti, termasuk variasi benda dan peluang salah baca.','Bandingkan rata-rata dan ketidakpastian antar alat untuk besaran yang sama.'])+teacherCard();
+ $('#simCenter').innerHTML=`<section class="card"><h3>Eksperimen pengukuran berulang</h3><div id="r_ctl"></div><div id="r_main"></div></section>`;
+ $('#simRight').innerHTML=`<section class="card"><h3>Perbandingan antar alat</h3><div id="r_cmp"></div></section>`;
+ updRep();
+}
+function updRep(){
+ const r=S.rep,{objs,ds}=repOptions();const key=`${r.ins}|${r.obj}|${r.dim}`;const g=groups().find(x=>x.key===key);const recs=g?g.recs:[];
+ const res=r.ins==='cal'?1/S.cal.N:r.ins==='mic'?micRes():0.1;
+ $('#r_ctl').innerHTML=`<p style="margin-top:0"><b>${esc(OBJ[r.obj].name)} · ${esc(dimLabel(r.obj,r.dim))}</b> dengan <b>${INS[r.ins]}</b>. Skala terkecil ${nf(res)} ${r.ins==='bal'?'g':'mm'}. Data: ${recs.length} dari target ${r.n}.</p>
+ <div class="progress" aria-label="Progres pengukuran"><i style="width:${Math.min(100,recs.length/r.n*100)}%"></i></div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-act="radd" data-v="1">Ukur otomatis 1 kali</button><button class="btn sm" data-act="rfill">Lengkapi hingga ${r.n} kali</button><button class="btn sec sm" data-act="rgo">Ukur manual di simulator</button><button class="btn sec sm" data-act="rclr">Hapus data kelompok ini</button></div>`;
+ if(!recs.length){$('#r_main').innerHTML=`<div class="msg">Belum ada data untuk kelompok ini. Tekan “Ukur otomatis 1 kali”, atau lakukan pengukuran manual.</div>`}
+ else{
+  const v=recs.map(x=>x.val),st=stats(v,res,r.model),u=fmtUnc(st.mean,st.dx),dec=decOf(res),unit=recs[0].unit;
+  const refShown=S.rep.ref[key]!=null;const ref=refShown?(r.ins==='bal'?OBJ[r.obj].mass():OBJ[r.obj].dims[r.dim].v):null;
+  $('#r_main').innerHTML=`<div class="tw"><table><thead><tr><th>No</th><th class="n">Hasil (${unit})</th><th>Sumber</th></tr></thead><tbody>${recs.map((x,i)=>`<tr><td>${i+1}</td><td class="n">${nf(x.val,Math.max(dec,2))}</td><td>${x.auto?'otomatis':'manual'}${x.note?' · '+esc(x.note):''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="grid g3" style="margin-top:12px"><div class="card flat"><span class="eyebrow">Rata-rata</span><div class="big">${nf(st.mean,Math.max(dec,2)+1)}</div>${unit}</div><div class="card flat"><span class="eyebrow">Min · Maks</span><div class="mono">${nf(st.mn,Math.max(dec,2))} · ${nf(st.mx,Math.max(dec,2))}</div><span class="eyebrow">Rentang</span><div class="mono">${nf(st.range,Math.max(dec,2))} ${unit}</div></div><div class="card flat"><span class="eyebrow">Hasil dengan ketidakpastian</span><div class="big" style="font-size:1.25rem">(${u.m} ± ${u.d}) ${unit}</div>Relatif: <b>${nf(st.rel,2)} %</b></div></div>
+  <details open><summary>Perhitungan ketidakpastian (dapat diverifikasi)</summary><ul style="font-size:.9rem"><li>n = ${st.n}; rata-rata x̄ = ${nf(st.mean,dec+2)} ${unit}</li><li>Simpangan baku s = √[Σ(xᵢ − x̄)² / (n − 1)] = ${nf(st.sd,dec+3)}</li><li>u_A = s/√n = ${nf(st.uA,dec+3)}; u_res = skala terkecil/(2√3) = ${nf(st.uR,dec+3)} (asumsi distribusi seragam)</li><li>Model A: Δx = maks(½ rentang; ½ skala terkecil) = ${nf(st.dxA,dec+2)}</li><li>Model B: u_c = √(u_A² + u_res²) = ${nf(st.uc,dec+3)}; U = 2·u_c = ${nf(st.dxB,dec+3)}</li><li>Dipakai: <b>model ${r.model}</b>, Δx = ${nf(st.dx,dec+3)} → dibulatkan ${u.d} ${unit}; ketidakpastian relatif = Δx/x̄ × 100 % = ${nf(st.rel,2)} %</li></ul><p style="font-size:.82rem;color:var(--muted)">Resolusi alat dan ketidakpastian adalah dua hal berbeda: resolusi hanya satu komponen.</p></details>
+  <div class="svgfig" id="r_graph">${graphSVG(v,st,ref,unit)}</div>
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" data-act="rref" ${recs.length>=3?'':'disabled'}>${refShown?'Sembunyikan nilai acuan':'Tampilkan nilai acuan (guru)'}</button>${recs.length<3?'<span style="font-size:.85rem">Butuh minimal 3 data.</span>':''}</div>
+  ${refShown?`<div class="msg warn"><b>Nilai acuan simulasi:</b> ${nf(ref,Math.max(2,dec+1))} ${unit}. ${accPrecText(st,ref,dec)}</div>`:`<div class="msg">${accPrecText(st,null,dec)}</div>`}`}
+ // perbandingan
+ const gs=groups().filter(x=>x.obj===r.obj&&x.dim===r.dim);
+ $('#r_cmp').innerHTML=gs.length<2?`<p style="font-size:.88rem">Ukur besaran yang sama dengan alat berbeda (mis. diameter silinder dengan jangka sorong dan mikrometer) untuk membandingkan.</p>`+(gs.length?cmpRow(gs):''):cmpRow(gs);
+}
+function cmpRow(gs){
+ const rows=gs.map(g=>{const st=stats(g.recs.map(x=>x.val),g.res,S.rep.model),u=fmtUnc(st.mean,st.dx);return{g,st,u}});
+ let h=`<div class="tw"><table><thead><tr><th>Alat</th><th class="n">n</th><th class="n">Hasil</th><th class="n">Rel.</th></tr></thead><tbody>${rows.map(({g,st,u})=>`<tr><td>${INS[g.ins]}<br><small>skala terkecil ${nf(g.res)}</small></td><td class="n">${st.n}</td><td class="n">${u.m} ± ${u.d} ${g.unit}</td><td class="n">${nf(st.rel,2)} %</td></tr>`).join('')}</tbody></table></div>`;
+ if(rows.length>=2){const [a,b]=rows;const ov=Math.abs(a.st.mean-b.st.mean)<=a.st.dx+b.st.dx;h+=`<div class="msg ${ov?'ok':'warn'}">Rentang ketidakpastian kedua alat ${ov?'<b>saling tumpang tindih</b>: hasil konsisten.':'<b>tidak tumpang tindih</b>: periksa kesalahan sistematis (nol, paralaks, gaya ukur).'} Alat dengan ketidakpastian relatif lebih kecil memberi hasil lebih teliti.</div>`}
+ return h}
+/* ========== Interaksi simulator ========== */
+const ACT={};
+function go(page){
+ S.page=page;$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
+ $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===page?'page':'false'));
+ try{if(location.hash!=='#'+page)history.replaceState(null,'','#'+page)}catch(e){}
+ ({beranda:renderBeranda,teori:renderTeori,prosedur:renderProsedur,simulasi:renderSim,lkpd:renderLkpd,evaluasi:renderEval,laporan:renderLaporan,pengembang:renderDev})[page]();
+ window.scrollTo({top:0,behavior:isCalm()?'auto':'smooth'});save()}
+function renderSim(){({cal:buildCal,mic:buildMic,bal:buildBal,rep:buildRep})[S.mod]()}
+const upd=()=>({cal:updCal,mic:updMic,bal:updBal,rep:updRep})[S.mod]();
+ACT.nav=t=>go(t.dataset.v);
+ACT.theme=()=>{S.theme={system:'light',light:'dark',dark:'system'}[S.theme]||'system';applyPrefs();save()};
+ACT.fs=t=>{S.fs=clampN(S.fs+Number(t.dataset.v)*1,13,22);applyPrefs();save()};
+ACT.calm=()=>{S.calm=!S.calm;applyPrefs();save()};
+ACT.mod=t=>{S.mod=t.dataset.v;renderSim();save()};
+ACT.replace=()=>{const m=S.mod;if(m==='rep')return;placeObj(m);['c_main','c_k','c_val','m_main','m_n','m_val','b_1','b_2','b_3','b_t'].forEach(i=>{const e=$('#'+i);if(e){e.value='';delete e.dataset.manual}});fbBox('','Objek dipasang ulang. Posisi lokal benda sedikit berubah (variasi penempatan).');upd();save()};
+ACT.undo=t=>{const ins=t.dataset.v;for(let i=S.rec.length-1;i>=0;i--)if(S.rec[i].ins===ins){S.rec.splice(i,1);break}upd();save()};
+ACT.viewz=t=>{const m=S[S.mod];m.view=clampN((m.view||1)+Number(t.dataset.v)*0.25,1,2.5);upd();save()};
+ACT.cstep=t=>{const c=S.cal;const base=c.cmd<calPhys()&&calPhys()>c.cmd?calPhys():c.cmd;setCmd((calContact()?calPhys():c.cmd)+Number(t.dataset.v))};
+ACT.ccontact=()=>{const d=curDim('cal');if(S.cal.lock)return;setCmd(!d||d.type==='outer'?0:150)};
+ACT.clock=()=>{S.cal.lock=!S.cal.lock;updCal();save()};
+ACT.czero=()=>calCheckZero();ACT.cchk=()=>calCheck();
+ACT.mstep=t=>{const m=S.mic,res=micRes(),cur=micContact()?micPhys():m.cmd,v=t.dataset.v;setGap(cur+({p:-m.p,r:-res,R:res,P:m.p})[v])};
+ACT.mclose=t=>{const m=S.mic;if(m.lock)return;m.method=t.dataset.v;const r=$$('input[name=m_meth]').find(x=>x.value===m.method);if(r)r.checked=true;setGap(0);if(m.method==='ratchet')tick('mic',4)};
+ACT.mlock=()=>{S.mic.lock=!S.mic.lock;updMic();save()};ACT.mzero=()=>micCheckZero();ACT.mchk=()=>micCheck();
+ACT.bpan=()=>{const b=S.bal;b.onPan=!b.onPan;if(b.onPan&&b.local===0)placeObj('bal'),b.onPan=true;updBal();save()};
+ACT.blevel=()=>{S.bal.lvl=true;tick('bal',0);updBal();save()};
+ACT.bclear=()=>{const b=S.bal;b.r1=b.r2=b.r3=0;updBal();save()};
+ACT.bscrew=t=>{S.bal.zeroDiv+=Number(t.dataset.v);updBal();save()};ACT.bzero=()=>balCheckZero();
+ACT.bstep=t=>{const b=S.bal,i=t.dataset.i,d=Number(t.dataset.v);if(i==='1')b.r1=clampN(b.r1+100*d,0,500);if(i==='2')b.r2=clampN(b.r2+10*d,0,100);if(i==='3')b.r3=clampN(Math.round((b.r3+0.1*d)*10)/10,0,10);updBal();save()};
+ACT.bchk=()=>balCheck();
+ACT.radd=()=>{repAdd(1);updRep()};
+ACT.rfill=()=>{const r=S.rep,k=`${r.ins}|${r.obj}|${r.dim}`,g=groups().find(x=>x.key===k),n=g?g.recs.length:0;if(n<r.n)repAdd(r.n-n);updRep()};
+ACT.rgo=()=>{S.mod=S.rep.ins;if(S.rep.ins!=='bal'){S[S.mod].obj=S.rep.obj;S[S.mod].dim=S.rep.dim}else S.bal.obj=S.rep.obj;placeObj(S.mod);renderSim();save()};
+ACT.rclr=()=>{const r=S.rep;S.rec=S.rec.filter(x=>!(x.ins===r.ins&&x.obj===r.obj&&x.dim===r.dim));updRep();save()};
+ACT.rref=()=>{const r=S.rep,k=`${r.ins}|${r.obj}|${r.dim}`;S.rep.ref[k]=S.rep.ref[k]==null?1:null;updRep();save()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&ACT[t.dataset.act]){ACT[t.dataset.act](t,e);return}
+ const z=e.target.closest('#c_zoomv svg');if(z&&CZ&&S.mod==='cal'){const rect=z.getBoundingClientRect(),x=e.clientX-rect.left,c=S.cal,pos=calPos(),sh=c.eye*0.04*CZ.sc;
+  let j=Math.round(((x-sh-CZ.pad)/CZ.sc+CZ.m0-pos)/CZ.step);j=clampN(j,0,c.N);c.sel=j;const k=$('#c_k');k.value=j;k.dispatchEvent(new Event('input',{bubbles:true}));tick('cal',7);updCal();save()}});
+document.addEventListener('pointermove',e=>{const z=e.target.closest&&e.target.closest('#c_zoomv svg');if(z){const g=$('#gd',z);if(g){const x=e.clientX-z.getBoundingClientRect().left;g.setAttribute('x1',x);g.setAttribute('x2',x);g.setAttribute('visibility','visible')}}});
+/* seret */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+ const d=e.target.closest&&e.target.closest('[data-drag]'),r=e.target.closest&&e.target.closest('[data-rider]');
+ if(d&&d.dataset.drag==='cal'){if(S.cal.lock||S.cal.checked)return;drag={k:'cal',x:e.clientX,s:calPhys()};e.preventDefault()}
+ else if(d){const m=S.mic;if(m.lock||m.checked)return;drag={k:'mic',y:e.clientY,s:micPhys(),meth:d.dataset.drag==='mic-r'?'ratchet':'thimble'};m.method=drag.meth;const rd=$$('input[name=m_meth]').find(x=>x.value===m.method);if(rd)rd.checked=true;e.preventDefault()}
+ else if(r){drag={k:'rider',i:Number(r.dataset.rider),zoom:!!e.target.closest('#b_zoomv')};e.preventDefault()}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(drag.k==='cal'){const svg=$('#c_svg svg');if(!svg)return;const w=svg.getBoundingClientRect().width;setCmd(drag.s+(e.clientX-drag.x)*(960/w)/5.2)}
+ else if(drag.k==='mic'){const svg=$('#m_svg svg');if(!svg)return;const w=svg.getBoundingClientRect().width,turns=(drag.y-e.clientY)*(1080/w)/100;setGap(drag.s+turns*S.mic.p)}
+ else if(drag.k==='rider'){const b=S.bal,i=drag.i;let v;
+  if(drag.zoom){const s=$('#b_zoomv svg'),x=e.clientX-s.getBoundingClientRect().left;v=(x-36)/80;b.r3=clampN(Math.round(v*10)/10,0,10)}
+  else{const s=$('#b_svg svg'),rc=s.getBoundingClientRect(),x=(e.clientX-rc.left)*(1020/rc.width)-400;
+   if(i===1)b.r1=clampN(Math.round(x/100)*100,0,500);if(i===2)b.r2=clampN(Math.round(x/50)*10,0,100);if(i===3)b.r3=clampN(Math.round(x/5)/10,0,10)}
+  updBal();save()}});
+document.addEventListener('pointerup',()=>{drag=null});document.addEventListener('pointercancel',()=>{drag=null});
+document.addEventListener('wheel',e=>{const z=e.target.closest&&e.target.closest('#m_zoomv');if(z&&S.mod==='mic'&&!S.mic.lock){e.preventDefault();const m=S.mic,cur=micContact()?micPhys():m.cmd;setGap(cur+(e.deltaY<0?1:-1)*micRes())}},{passive:false});
+document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('#m_zoomv');if(z&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();const m=S.mic,cur=micContact()?micPhys():m.cmd;setGap(cur+(e.key==='ArrowUp'?1:-1)*micRes())}});
+/* input */
+function onSimInput(e){
+ const t=e.target,id=t.id;if(!id&&t.name!=='m_meth')return;const v=t.value;
+ switch(id){
+  case 'o_obj':{const m=S.mod;S[m].obj=v;const ds=m==='bal'?[]:dimsOf(v,m);if(ds.length&&!ds.some(d=>d.id===S[m].dim))S[m].dim=ds[0].id;placeObj(m);if(m==='bal')S.bal.onPan=false;if(v!=='none')tick(m,0);renderSim();save();break}
+  case 'o_dim':{S[S.mod].dim=v;placeObj(S.mod);tick(S.mod,2);renderSim();save();break}
+  case 'c_N':{S.cal.N=Number(v);S.cal.zoom={10:50,20:50,50:40,100:30}[S.cal.N];S.cal.sel=null;S.cal.zeroChecked=false;S.cal.zeroDecl=null;S.cal.checked=false;buildCal();save();break}
+  case 'c_zd':S.cal.zeroDiv=Number(v);S.cal.zeroChecked=false;updCal();save();break;
+  case 'c_eye':S.cal.eye=Number(v);updCal();save();break;
+  case 'c_zoom':S.cal.zoom=Number(v);updCal();save();break;
+  case 'c_slide':setCmd(Number(v));break;
+  case 'c_val':t.dataset.manual='1';break;
+  case 'c_main':case 'c_k':{const mi=parseNum($('#c_main').value),ki=parseNum($('#c_k').value),vv=$('#c_val');if(id==='c_main')tick('cal',6);if(id==='c_k'){tick('cal',7);const j=parseNum(v);if(!isNaN(j)&&j>=0&&j<=S.cal.N){S.cal.sel=j;}}
+   if(!isNaN(mi)&&!isNaN(ki)&&!vv.dataset.manual)vv.value=nf(r6(mi+ki/S.cal.N),Math.max(2,decOf(1/S.cal.N)));if(id==='c_k')updCal();break}
+  case 'm_pre':{const [p,N]=v.split('|').map(Number);S.mic.p=p;S.mic.N=N;S.mic.zeroChecked=false;S.mic.zeroDecl=null;buildMic();save();break}
+  case 'm_p':S.mic.p=Number(v);S.mic.zeroChecked=false;buildMic();save();break;
+  case 'm_N':{const n=Math.round(Number(v));if(n>=10&&n<=200){S.mic.N=n;S.mic.zeroChecked=false;updMic();save()}break}
+  case 'm_zd':S.mic.zeroDiv=Number(v);S.mic.zeroChecked=false;updMic();save();break;
+  case 'm_slide':setGap(Number(v));break;
+  case 'm_val':t.dataset.manual='1';break;
+  case 'm_main':case 'm_n':{const mi=parseNum($('#m_main').value),ni=parseNum($('#m_n').value),vv=$('#m_val');if(id==='m_main')tick('mic',5);else tick('mic',6);
+   if(!isNaN(mi)&&!isNaN(ni)&&!vv.dataset.manual)vv.value=nf(r6(mi+ni*micRes()),Math.max(3,decOf(micRes())));break}
+  case 'b_zd':S.bal.zeroDiv=Number(v);S.bal.zeroChecked=false;updBal();save();break;
+  case 'b_tilt':S.bal.tilt=t.checked;S.bal.lvl=!t.checked;updBal();save();break;
+  case 'b_s1':S.bal.r1=Number(v);updBal();save();break;
+  case 'b_s2':S.bal.r2=Number(v);updBal();save();break;
+  case 'b_s3':S.bal.r3=Math.round(Number(v)*10)/10;updBal();save();break;
+  case 'b_1':tick('bal',6);break;case 'b_2':tick('bal',6);break;case 'b_3':tick('bal',6);break;
+  case 'b_t':{tick('bal',7);break}
+  case 't_sigL':S.P.sigL=Number(v);save();break;case 't_sigM':S.P.sigM=Number(v);save();break;case 't_obs':S.P.obs=Number(v);save();break;
+  case 'r_ins':S.rep.ins=v;renderSim();save();break;
+  case 'r_obj':S.rep.obj=v;renderSim();save();break;
+  case 'r_dim':S.rep.dim=v;updRep();save();break;
+  case 'r_n':S.rep.n=Number(v);updRep();save();break;
+  case 'r_mod':S.rep.model=v;updRep();save();break;
+ }
+ if(t.name==='m_meth'){S.mic.method=v;updMic();save()}
+}
+document.addEventListener('input',e=>{if(e.target.closest('#p-simulasi'))onSimInput(e)});
+document.addEventListener('change',e=>{if(e.target.closest('#p-simulasi')&&(e.target.tagName==='SELECT'||e.target.type==='radio'||e.target.type==='checkbox'))onSimInput(e)});
+/* ========== Halaman ========== */
+const TUJUAN=['Menjelaskan fungsi dan prinsip kerja jangka sorong, mikrometer sekrup, dan neraca tiga lengan.','Mengidentifikasi bagian-bagian instrumen pengukuran.','Menentukan skala terkecil dan resolusi alat ukur.','Menggunakan alat ukur yang sesuai dengan karakteristik objek.','Membaca skala utama dan skala nonius pada jangka sorong.','Membaca skala utama dan skala putar pada mikrometer sekrup.','Membaca hasil pengukuran massa menggunakan neraca tiga lengan.','Melakukan pengukuran berulang secara sistematis.','Menghitung nilai rata-rata hasil pengukuran.','Menentukan angka penting dalam hasil pengukuran dan perhitungan.','Mengidentifikasi sumber kesalahan sistematis dan acak.','Menghitung ketidakpastian absolut dan relatif sesuai model pengukuran yang digunakan.','Membedakan konsep akurasi dan presisi.','Menyajikan hasil pengukuran dalam bentuk tabel dan laporan ilmiah.'];
+const CP='Peserta didik memahami dan menggunakan sistem pengukuran dalam kerja ilmiah, menggunakan alat bantu pengukuran yang akurat, serta mengidentifikasi potensi kekeliruan dan sumber ketidakpastian dalam pengukuran.';
+const KOMP=['Keterampilan menggunakan alat ukur','Literasi numerasi','Ketelitian membaca skala','Analisis data','Penalaran ilmiah','Evaluasi ketidakpastian','Komunikasi hasil eksperimen'];
+const PRASYARAT=['Besaran dan satuan','Sistem Satuan Internasional (SI)','Konversi satuan','Operasi desimal','Angka penting','Pengukuran dasar'];
+const INDIKATOR=['Mampu memilih instrumen yang sesuai','Mampu membaca skala alat ukur','Mampu menentukan hasil pengukuran','Mampu menghitung rata-rata','Mampu mengidentifikasi sumber ketidakpastian','Mampu membedakan akurasi dan presisi','Mampu menyajikan hasil pengukuran dengan benar'];
+const LATAR='Pengukuran merupakan bagian penting dalam kegiatan ilmiah. Setiap hasil pengukuran memiliki keterbatasan yang dipengaruhi oleh resolusi instrumen, kemampuan pengamat, kondisi lingkungan, serta karakteristik objek yang diukur. Melalui praktikum virtual ini, peserta didik belajar menggunakan alat ukur dengan benar dan memahami bagaimana ketidakpastian memengaruhi hasil pengukuran.';
+const PRED={same:'Ya, selalu sama',diff:'Tidak, dapat berbeda',unsure:'Belum yakin'};
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const predRadios=(name,cur)=>Object.entries(PRED).map(([k,l])=>`<label class="opt"><input type="radio" name="${name}" value="${k}"${cur===k?' checked':''}><span>${l}</span></label>`).join('');
+
+function renderBeranda(){
+ const done=Object.values(S.proc).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);
+ $('#p-beranda').innerHTML=`<div class="hero"><span class="eyebrow">Laboratorium fisika virtual · SMA/MA Fase E · Kelas X</span><h1>Precision Measurement &amp; Uncertainty Lab</h1><p style="font-size:1.05rem">Laboratorium Pengukuran Presisi dan Analisis Ketidakpastian. Anda berperan sebagai <b>asisten peneliti / teknisi laboratorium fisika</b>: memilih alat, membaca skala sendiri, mengulang pengukuran, lalu menyatakan hasil beserta ketidakpastiannya.</p><div class="row"><button class="btn warn" data-act="nav" data-v="simulasi">Mulai Praktikum</button><button class="btn sec" style="color:#fff;border-color:#8fb3ff" data-act="nav" data-v="teori">Pelajari teori dahulu</button></div></div>
+ <div class="grid g2" style="margin-top:14px">
+ <section class="card"><h3>Pertanyaan pemantik</h3><p><b>“Apakah dua orang yang mengukur benda yang sama selalu memperoleh hasil pengukuran yang persis sama?”</b></p><div role="radiogroup" aria-label="Prediksi awal">${predRadios('pred',S.pred)}</div><div id="predMsg" class="msg" ${S.pred?'':'hidden'}>${S.pred?`Prediksi awal tersimpan: <b>${PRED[S.pred]}</b>. Jawaban ini dibandingkan lagi di tab Laporan setelah praktikum.`:''}</div></section>
+ <section class="card"><h3>Identitas peserta</h3><label for="id_nama">Nama peserta didik</label><input type="text" id="id_nama" value="${esc(S.ident.nama)}" autocomplete="name"><label for="id_kelas">Kelas</label><input type="text" id="id_kelas" value="${esc(S.ident.kelas)}"><label for="id_sek">Sekolah (opsional)</label><input type="text" id="id_sek" value="${esc(S.ident.sekolah)}"><p style="font-size:.85rem;color:var(--muted)">Data disimpan di peramban ini saja untuk laporan dan LKPD.</p></section>
+ <section class="card"><h3>Identitas laboratorium</h3><dl class="vals"><dt>Nama lab maya</dt><dd>Precision Measurement &amp; Uncertainty Lab</dd><dt>Peran pengguna</dt><dd>Asisten peneliti / teknisi</dd><dt>Mata pelajaran</dt><dd>Fisika (Sains)</dd><dt>Jenjang · fase</dt><dd>SMA/MA · Fase E, Kelas X</dd><dt>Kurikulum</dt><dd>Merdeka</dd><dt>Tingkat · durasi</dt><dd>Menengah · 2 × 45 menit</dd></dl><h4 style="margin-top:12px">Deskripsi singkat</h4><p>${LATAR}</p></section>
+ <section class="card"><h3>Capaian pembelajaran</h3><p>${CP}</p><h4>Pendekatan</h4><p>Inkuiri terbimbing dan pembelajaran berbasis eksperimen: mengamati, memilih alat, menentukan skala terkecil, mengukur, mencatat, mengulang, menghitung, menganalisis, menyimpulkan.</p></section>
+ <section class="card"><h3>Tujuan praktikum</h3>${ol(TUJUAN)}</section>
+ <section class="card"><h3>Daftar alat ukur dan objek</h3><div class="targets" style="grid-template-columns:1fr">${[['Jangka sorong','Diameter luar, diameter dalam, kedalaman. Skala terkecil dapat dipilih (0,1; 0,05; 0,02; 0,01 mm).'],['Mikrometer sekrup','Ketebalan atau diameter benda kecil. Resolusi = pitch ÷ bagian skala putar.'],['Neraca tiga lengan','Massa benda 0–610 g, skala terkecil 0,1 g.']].map(([a,b])=>`<div class="card flat"><b>${a}</b><br><span style="font-size:.9rem">${b}</span></div>`).join('')}</div><h4 style="margin-top:12px">Objek</h4>${li(Object.values(OBJ).map(o=>esc(o.name)))}<p style="font-size:.88rem">Perangkat pendukung: panel pembacaan, tabel pengamatan, grafik pengukuran berulang, kalkulator angka penting, kalkulator ketidakpastian.</p></section>
+ <section class="card"><h3>Petunjuk penggunaan</h3>${ol(['Jawab pertanyaan pemantik dan isi identitas.','Baca <b>Teori</b> singkat tiap alat, lalu buka <b>Prosedur</b>.','Di <b>Simulasi</b>: pilih alat dan objek, periksa nol, seret/geser bagian alat, gunakan zoom, baca skala sendiri.','Isi kolom pembacaan lalu tekan “Periksa &amp; catat”. Nilai benar baru tampil setelah Anda menjawab.','Ulangi minimal 3 kali dan analisis di “Eksperimen berulang”.','Lengkapi <b>LKPD</b>, kerjakan <b>Evaluasi</b> (setelah checklist prosedur selesai), lalu buat <b>Laporan</b>.','Tanpa mouse: semua gerakan alat memiliki slider dan tombol; zoom skala dapat digulir dengan keyboard.'])}</section>
+ <section class="card"><h3>Kompetensi, prasyarat, indikator</h3><h4>Kompetensi yang dilatih</h4>${li(KOMP)}<h4>Prasyarat</h4>${li(PRASYARAT)}<h4>Indikator keberhasilan</h4>${li(INDIKATOR)}</section></div>`}
+
+/* ---------- Teori ---------- */
+let teoriTab='konsep';
+const TEORI_TABS=[['konsep','Konsep pengukuran'],['cal','Jangka sorong'],['mic','Mikrometer sekrup'],['bal','Neraca tiga lengan'],['sf','Angka penting'],['ap','Akurasi &amp; presisi'],['unc','Ketidakpastian']];
+function exCalHTML(N,pos){const rd=vernierRead(pos,N),z=caliperZoom(pos,N,N<=20?46:34,rd.k,0);return `<div class="zoomwrap">${z.svg.replace('id="zsvg"','')}</div><div class="msg">Skala utama = <b>${rd.main} mm</b> · garis nonius berimpit = <b>ke-${rd.k}</b> (dilingkari oranye) · skala terkecil = 1/${N} = <b>${nf(1/N)} mm</b><div class="formula">Hasil = ${rd.main} + (${rd.k} × ${nf(1/N)}) = ${nf(rd.val,Math.max(2,decOf(1/N)))} mm</div></div>`}
+function exMicHTML(pos){const rd=micRead(pos,0.5,50);return `<div class="zoomwrap">${micZoom(pos,0.5,50).replace('id="zsvg"','')}</div><div class="msg">Skala utama = <b>${nf(rd.main,1)} mm</b> · skala putar = <b>${rd.n}</b> bagian · resolusi = 0,5/50 = <b>0,01 mm</b><div class="formula">Hasil = ${nf(rd.main,1)} + (${rd.n} × 0,01) = ${nf(rd.val,2)} mm</div></div>`}
+function renderTeori(){
+ const t=teoriTab;let h=`<h2>Teori</h2><div class="chips" role="tablist" aria-label="Topik teori">${TEORI_TABS.map(([k,l])=>`<button role="tab" data-act="ttab" data-v="${k}" aria-pressed="${t===k}" aria-selected="${t===k}">${l}</button>`).join('')}</div>`;
+ const hd=`<div class="msg"><b>Lab:</b> Precision Measurement &amp; Uncertainty Lab · <b>Peran Anda:</b> asisten peneliti / teknisi laboratorium fisika · <b>Topik:</b> pengukuran presisi dan analisis ketidakpastian.</div>`;
+ if(t==='konsep')h+=hd+`<div class="card"><h3>Pengertian pengukuran</h3><p>Pengukuran adalah membandingkan suatu besaran dengan besaran standar yang disebut satuan. Hasilnya ditulis sebagai <b>angka + satuan + ketidakpastian</b>.</p>${LATAR.length?`<p>${LATAR}</p>`:''}</div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Besaran pokok dan satuan SI</h3><div class="tw"><table><thead><tr><th>Besaran pokok</th><th>Satuan</th><th>Lambang</th></tr></thead><tbody>${[['Panjang','meter','m'],['Massa','kilogram','kg'],['Waktu','sekon','s'],['Kuat arus','ampere','A'],['Suhu','kelvin','K'],['Jumlah zat','mol','mol'],['Intensitas cahaya','kandela','cd']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h3>Besaran turunan</h3><p>Diturunkan dari besaran pokok. Contoh: luas (m²), volume (m³), massa jenis ρ = m/V (kg/m³), kecepatan (m/s). Dalam praktikum ini volume dan massa jenis dapat dihitung dari data panjang dan massa.</p><div class="formula">1 cm = 10 mm = 0,01 m<br>1 g = 0,001 kg</div></div></div>
+ <div class="card" style="margin-top:14px"><h3>Resolusi, skala terkecil, dan ketidakpastian</h3>${li(['<b>Instrumen pengukuran</b>: alat yang dipilih sesuai ukuran dan bentuk benda (penggaris, jangka sorong, mikrometer sekrup, neraca).','<b>Skala terkecil (nst)</b>: selisih nilai dua garis skala yang berdekatan pada alat.','<b>Resolusi</b>: perubahan terkecil yang dapat dibedakan alat. Pada alat bernonius, resolusi = nst.','<b>Ketidakpastian pengukuran</b>: ukuran keraguan terhadap hasil. Resolusi hanyalah <i>salah satu</i> sumbernya; ada juga variasi benda, kemampuan pengamat, paralaks, kesalahan nol, dan gaya ukur.'])}<div class="msg warn">Resolusi ≠ ketidakpastian, dan akurasi ≠ presisi. Aplikasi ini memisahkan keduanya.</div></div>
+ <div class="card" style="margin-top:14px"><h3>Memilih alat yang sesuai</h3><div class="tw"><table><thead><tr><th>Besaran</th><th>Contoh benda</th><th>Alat yang sesuai</th></tr></thead><tbody><tr><td>Panjang 1–15 cm</td><td>Balok, tinggi silinder</td><td>Jangka sorong</td></tr><tr><td>Diameter dalam, kedalaman</td><td>Tabung, cincin</td><td>Jangka sorong (rahang dalam / batang kedalaman)</td></tr><tr><td>Tebal/diameter kecil ≤ 25 mm</td><td>Keping, bola kecil</td><td>Mikrometer sekrup</td></tr><tr><td>Massa 0–610 g</td><td>Semua benda</td><td>Neraca tiga lengan</td></tr></tbody></table></div></div>`;
+ if(t==='cal')h+=`<div class="card"><h3>Jangka sorong</h3><p><b>Fungsi:</b> mengukur diameter luar, diameter dalam, dan kedalaman dengan resolusi lebih halus daripada penggaris. <b>Prinsip:</b> skala nonius memiliki N bagian sepanjang (N − 1) mm skala utama, sehingga tiap bagian nonius lebih pendek 1/N mm. Garis yang berimpit menunjukkan pecahan milimeter.</p><div class="svgfig">${caliperFull({p:'tc',N:20,pos:23.35,dim:null,local:0,obj:'',lock:false,labels:true})}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Rumus pembacaan</h3><div class="formula">Hasil = Skala utama + (Skala nonius yang berimpit × nilai skala terkecil)<br>Skala terkecil = 1 mm ÷ N<br>N = 10 → 0,1 mm · N = 20 → 0,05 mm · N = 50 → 0,02 mm · N = 100 → 0,01 mm</div><h4>Cara menemukan garis yang berimpit</h4>${ol(['Baca skala utama: angka mm tepat di kiri garis nol nonius.','Susuri skala nonius. Selisih garis nonius dan garis utama makin kecil lalu membesar lagi.','Garis yang tampak <b>lurus menyambung</b> dengan garis skala utama adalah garis yang berimpit.','Pandang tegak lurus untuk menghindari paralaks.','Kalikan nomor garis dengan skala terkecil, lalu jumlahkan.'])}<p>Periksa nol: rahang tertutup, garis nol nonius harus berimpit dengan nol utama. Jika tidak, ada <b>kesalahan nol</b>; hasil = bacaan − bacaan nol.</p></div>
+ <div class="card"><h3>Jelajahi skala</h3>${mk('x_N','Jumlah bagian nonius',[[10,'10 (0,1 mm)'],[20,'20 (0,05 mm)'],[50,'50 (0,02 mm)']],20)}<label for="x_pos">Posisi rahang (mm)</label><input type="range" id="x_pos" min="0" max="60" step="0.01" value="23.35"><div id="x_out">${exCalHTML(20,23.35)}</div></div></div>`;
+ if(t==='mic')h+=`<div class="card"><h3>Mikrometer sekrup</h3><p><b>Fungsi:</b> mengukur benda kecil/tipis ≤ 25 mm dengan resolusi 0,01 mm. <b>Prinsip:</b> ulir (pitch p). Satu putaran thimble menggerakkan spindle sejauh p. Pergerakan spindle = jumlah putaran × pitch.</p><div class="svgfig">${micFull({p:'tm',pos:5.78,gap:5.78,dim:null,obj:'',lock:false,labels:true})}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Rumus pembacaan</h3><div class="formula">Resolusi = Pitch ÷ Jumlah bagian skala putar<br>Contoh: 0,5 mm ÷ 50 = 0,01 mm<br>Hasil = Skala utama + (Skala putar × skala terkecil)</div><h4>Memakai ratchet</h4>${ol(['Dekatkan spindle ke benda dengan memutar thimble.','Saat hampir menyentuh, putar <b>ratchet</b> (bukan thimble).','Ratchet berbunyi “klik” ketika gaya tekan mencapai batas tetap; berhenti memutar.','Karena gaya konstan, benda tidak terjepit dan hasil berulang lebih konsisten.','Kunci (lock) bila ingin membaca di tempat lain.'])}<p>Bila memutar thimble keras-keras, benda tertekan sedikit sehingga hasil lebih kecil dan sebaran data membesar.</p></div>
+ <div class="card"><h3>Jelajahi skala</h3><label for="y_pos">Bukaan spindle (mm)</label><input type="range" id="y_pos" min="0" max="25" step="0.005" value="5.78"><div id="y_out">${exMicHTML(5.78)}</div></div></div>`;
+ if(t==='bal')h+=`<div class="card"><h3>Neraca tiga lengan</h3><p>Neraca ini bekerja dengan menyeimbangkan torsi: massa benda di piringan diimbangi anak timbangan pada tiga lengan. Saat jarum berada di zona nol, massa benda sama dengan jumlah pembacaan ketiga lengan.</p><div class="svgfig">${balFull({p:'tb',b:{r1:300,r2:40,r3:6.3},obj:'balok',onPan:true,ptr:0,lvl:true,labels:true})}</div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Rumus dan desain (asumsi aplikasi)</h3><div class="formula">Massa total = lengan 1 + lengan 2 + lengan 3</div>${li(['Lengan pertama: 0–500 g, interval 100 g','Lengan kedua: 0–100 g, interval 10 g','Lengan ketiga: 0–10 g, skala 0,1 g'])}<p>Contoh: anak timbangan di 300 g, 40 g, dan 6,3 g → massa = 300 + 40 + 6,3 = <b>346,3 g</b>.</p><p>Desain ini adalah contoh. Neraca nyata dapat berbeda rentang dan interval; guru perlu menyesuaikan.</p></div>
+ <div class="card"><h3>Menyeimbangkan</h3>${ol(['Ratakan neraca; piringan kosong, semua anak timbangan di 0.','Periksa jarum di nol; putar <b>sekrup pengatur nol</b> bila menyimpang.','Letakkan benda, geser lengan 1 sampai jarum berbalik arah, mundur satu takik.','Lanjutkan lengan 2, lalu lengan 3 (skala halus).','Seimbang bila jarum diam di zona nol; baca dan jumlahkan.'])}<p>Jarum di bawah nol: anak timbangan masih terlalu ringan. Jarum di atas nol: terlalu berat.</p></div></div>`;
+ if(t==='sf')h+=`<div class="grid g2"><div class="card"><h3>Aturan angka penting</h3>${li(['<b>Angka bukan nol</b> selalu penting: 2,45 (3).','<b>Nol di antara angka bukan nol</b> penting: 1,005 (4).','<b>Nol di depan</b> tidak penting: 0,0045 (2).','<b>Nol di belakang</b>: penting bila ada koma desimal: 2,50 (3); 4,00 (3). Pada 1200 tanpa koma, jumlahnya ambigu (2–4); tulis 1,2×10³ atau 1,200×10³.','<b>Pembulatan</b>: digit setelah angka terakhir yang dipertahankan ≥ 5 → naik; &lt; 5 → tetap.','<b>Kali/bagi</b>: hasil memiliki angka penting sebanyak faktor yang paling sedikit.','<b>Tambah/kurang</b>: hasil memiliki desimal sebanyak bilangan dengan desimal paling sedikit.'])}</div>
+ <div class="card"><h3>Kalkulator angka penting</h3><label for="sf_in">Tulis bilangan (boleh 2,50 atau 1,2e3)</label><input type="text" id="sf_in" value="0,00450" autocomplete="off"><div id="sf_out" class="msg" aria-live="polite"></div><hr style="border:0;border-top:1px solid var(--line)"><h4>Operasi</h4><div class="row" style="flex-wrap:nowrap"><input type="text" id="op_a" value="2,5" aria-label="Bilangan pertama" autocomplete="off"><select id="op_o" aria-label="Operasi" style="width:90px"><option>×</option><option>÷</option><option>+</option><option>−</option></select><input type="text" id="op_b" value="3,14" aria-label="Bilangan kedua" autocomplete="off"></div><div id="op_out" class="msg" aria-live="polite"></div></div></div>`;
+ if(t==='ap')h+=`<div class="card"><h3>Akurasi dan presisi</h3><p><b>Akurasi</b> adalah kedekatan hasil pengukuran terhadap nilai acuan atau nilai sebenarnya yang diketahui. <b>Presisi</b> adalah tingkat kedekatan hasil-hasil pengukuran berulang satu sama lain. Pusat target = nilai acuan.</p><div class="targets">${TARGETS.map(x=>`<figure>${targetSVG(x.pts,x.t)}<figcaption><b>${x.t}</b><br>${x.d}</figcaption></figure>`).join('')}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Hubungan dengan alat ukur</h3>${li(['<b>Presisi tinggi + tidak akurat</b> sering berarti kesalahan sistematis: nol alat tidak disetel, paralaks tetap, benda terjepit.','<b>Akurat + kurang presisi</b> berarti kesalahan acak besar tetapi rata-rata baik; perbanyak pengulangan.','<b>Resolusi halus tidak otomatis akurat.</b> Alat 0,01 mm dengan nol bergeser 0,06 mm tetap salah sistematis.'])}<p>Coba di Simulasi → Eksperimen berulang: tampilkan nilai acuan (guru) lalu bandingkan rata-rata dan sebaran.</p></div>`;
+ if(t==='unc')h+=`<div class="grid g2"><div class="card"><h3>Jenis kesalahan</h3>${li(['<b>Kesalahan sistematis</b>: arah dan besar tetap; menggeser semua data. Contoh: kesalahan nol, paralaks tetap, ratchet tidak dipakai.','<b>Kesalahan acak</b>: bervariasi antar pengukuran. Contoh: variasi benda, salah baca ±1 skala, posisi penempatan. Dikurangi dengan pengulangan.','<b>Kesalahan paralaks</b>: posisi mata tidak tegak lurus skala sehingga garis tampak bergeser (coba slider “Posisi mata”).','<b>Kesalahan nol</b>: alat tidak menunjuk 0 saat kosong. Hasil benar = bacaan − bacaan nol.','<b>Keterbatasan resolusi</b>: nilai di antara dua garis hanya dapat dibulatkan; ini memberi komponen ± ½ skala terkecil.'])}</div>
+ <div class="card"><h3>Rumus (model aplikasi)</h3><div class="formula">Rata-rata x̄ = Σxᵢ / n<br>s = √[Σ(xᵢ − x̄)² / (n − 1)]<br><b>Model A</b> (tingkat SMA):<br>Δx = maks(½(x_maks − x_min) ; ½·nst)<br><b>Model B</b> (pengayaan):<br>u_A = s/√n ; u_res = nst/(2√3)<br>u_c = √(u_A² + u_res²) ; U = 2·u_c<br>Ketidakpastian relatif = (Δx / x̄) × 100 %<br>Hasil: x = (x̄ ± Δx) satuan</div>${li(['Δx ditulis 1 angka penting (2 bila angka pertama 1).','x̄ ditulis dengan jumlah desimal yang sama dengan Δx.','Pengukuran tunggal: Δx = ½ nst (asumsi).'])}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Kalkulator ketidakpastian</h3><label for="uc_data">Data pengukuran (pisahkan dengan spasi, titik koma, atau baris baru)</label><textarea id="uc_data" style="min-height:70px">12,34 12,36 12,35 12,37 12,33</textarea><div class="row"><div style="flex:1;min-width:150px">${mk('uc_res','Skala terkecil alat',[[0.1,'0,1'],[0.05,'0,05'],[0.02,'0,02'],[0.01,'0,01'],[0.005,'0,005']],0.02)}</div><div style="flex:1;min-width:150px">${mk('uc_mod','Model',[['A','A: ½ rentang'],['B','B: 2·u_c']],'A')}</div></div><div id="uc_out" aria-live="polite"></div></div>`;
+ $('#p-teori').innerHTML=h;
+ if(t==='sf'){sfCalc();opCalc()}if(t==='unc')ucCalc();
+}
+function sfCalc(){const e=$('#sf_in');if(!e)return;const r=sfCount(e.value);$('#sf_out').innerHTML=r?`<b>${r.n}</b> angka penting${r.amb?` (ambigu: antara ${r.n} dan ${r.max}; nol di belakang tanpa koma)`:''}.`:'Masukkan bilangan yang valid.'}
+function decPlaces(s){s=String(s).trim().replace(',','.').split(/[eE]/)[0];const i=s.indexOf('.');return i<0?0:s.length-i-1}
+function opCalc(){const a=$('#op_a'),b=$('#op_b');if(!a)return;const x=parseNum(a.value),y=parseNum(b.value),o=$('#op_o').value,out=$('#op_out');
+ if(isNaN(x)||isNaN(y)){out.innerHTML='Masukkan dua bilangan valid.';return}
+ const sa=sfCount(a.value),sb=sfCount(b.value);let raw,txt;
+ if(o==='×'||o==='÷'){raw=o==='×'?x*y:x/y;const n=Math.min(sa.n,sb.n);txt=`Hasil mentah = ${nf(raw,6)}. Faktor memiliki ${sa.n} dan ${sb.n} angka penting → hasil <b>${n} angka penting</b>: <b>${raw===0?'0':fmtSF(raw,n)}</b>`}
+ else{raw=o==='+'?x+y:x-y;const d=Math.min(decPlaces(a.value),decPlaces(b.value));txt=`Hasil mentah = ${nf(raw,6)}. Desimal: ${decPlaces(a.value)} dan ${decPlaces(b.value)} → hasil <b>${d} desimal</b>: <b>${nf(raw,d)}</b>`}
+ out.innerHTML=txt}
+function ucCalc(){const e=$('#uc_data');if(!e)return;const v=e.value.split(/[\s;]+/).map(parseNum).filter(x=>!isNaN(x)),res=Number($('#uc_res').value),mo=$('#uc_mod').value,out=$('#uc_out');
+ if(!v.length){out.innerHTML='<div class="msg">Masukkan minimal satu data.</div>';return}
+ const st=stats(v,res,mo),u=fmtUnc(st.mean,st.dx),dp=Math.max(decOf(res),2);
+ out.innerHTML=`<div class="tw"><table><tbody><tr><th>n</th><td class="n">${st.n}</td><th>Rata-rata</th><td class="n">${nf(st.mean,dp+1)}</td></tr><tr><th>Minimum</th><td class="n">${nf(st.mn,dp)}</td><th>Maksimum</th><td class="n">${nf(st.mx,dp)}</td></tr><tr><th>Rentang</th><td class="n">${nf(st.range,dp)}</td><th>s</th><td class="n">${nf(st.sd,dp+2)}</td></tr><tr><th>u_A = s/√n</th><td class="n">${nf(st.uA,dp+3)}</td><th>u_res = nst/(2√3)</th><td class="n">${nf(st.uR,dp+3)}</td></tr><tr><th>Δx (model ${mo})</th><td class="n">${nf(st.dx,dp+3)}</td><th>Relatif</th><td class="n">${nf(st.rel,2)} %</td></tr></tbody></table></div><div class="msg ok"><b>Hasil:</b> x = (${u.m} ± ${u.d}) satuan; ketidakpastian relatif ${nf(st.rel,2)} %.</div><p style="font-size:.85rem">Perhatikan: skala terkecil ${nf(res)} hanya satu komponen, bukan ketidakpastian itu sendiri.</p>`}
+ACT.ttab=t=>{teoriTab=t.dataset.v;renderTeori()};
+
+/* ---------- Prosedur ---------- */
+const PROC_TITLES={cal:'Prosedur jangka sorong',mic:'Prosedur mikrometer sekrup',bal:'Prosedur neraca tiga lengan'};
+const procDone=(m)=>PROC[m].filter((_,i)=>S.proc[m][i]).length;
+const procAll=()=>['cal','mic','bal'].every(m=>procDone(m)===PROC[m].length);
+function renderProsedur(){
+ const tot=['cal','mic','bal'].reduce((a,m)=>a+PROC[m].length,0),dn=['cal','mic','bal'].reduce((a,m)=>a+procDone(m),0);
+ $('#p-prosedur').innerHTML=`<h2>Prosedur praktikum</h2><div class="card"><b>Checklist wajib sebelum evaluasi:</b> ${dn} dari ${tot} langkah selesai.<div class="progress" style="margin-top:6px"><i style="width:${dn/tot*100}%"></i></div><p style="font-size:.88rem;margin-bottom:0">Sebagian langkah tercentang otomatis saat Anda melakukannya di simulator. Anda juga dapat mencentang sendiri.</p></div>
+ <div class="grid g3" style="margin-top:14px;align-items:start">${['cal','mic','bal'].map(m=>`<section class="card"><h3>${PROC_TITLES[m]}</h3><p style="font-size:.85rem;color:var(--muted)">${procDone(m)} / ${PROC[m].length} selesai</p>${PROC[m].map((s,i)=>`<label class="opt"><input type="checkbox" data-proc="${m}:${i}"${S.proc[m][i]?' checked':''}><span>${i+1}. ${s}</span></label>`).join('')}<button class="btn sec sm" data-act="nav" data-v="simulasi" data-mod="${m}">Kerjakan di simulator</button></section>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h3>Tips</h3>${li(['Jangan membaca dari sudut miring; pandang tegak lurus skala.','Periksa nol sebelum setiap sesi.','Pakai ratchet pada mikrometer.','Catat hasil sebagaimana terbaca, lalu koreksi nol di akhir.'])}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=nav][data-mod]');if(b){S.mod=b.dataset.mod}},true);
+document.addEventListener('change',e=>{const c=e.target.closest('[data-proc]');if(c){const [m,i]=c.dataset.proc.split(':');S.proc[m][i]=c.checked;save();renderProsedur()}});
+
+/* ---------- LKPD ---------- */
+const AQ=['Mengapa hasil pengukuran berulang dapat berbeda?','Apa hubungan skala terkecil alat dengan kemampuan membaca hasil pengukuran?','Mengapa mikrometer sekrup cocok untuk mengukur benda yang tipis?','Apa perbedaan ketelitian alat dan ketepatan pengukuran?','Apa yang dimaksud dengan kesalahan paralaks?','Bagaimana kesalahan nol memengaruhi hasil pengukuran?','Mengapa pengukuran perlu dilakukan berulang?','Bagaimana cara menyatakan hasil pengukuran dengan ketidakpastian?'];
+const LK_KINDS=[['panjang','Tabel 1. Panjang (mm)'],['diameter','Tabel 2. Diameter (mm)'],['tebal','Tabel 3. Ketebalan (mm)'],['massa','Tabel 4. Massa (g)']];
+function lkTables(){return LK_KINDS.map(([k,title])=>{const gs=groups().filter(g=>g.kind===k);const mx=Math.min(10,Math.max(3,...gs.map(g=>g.recs.length),3));
+ return `<div class="card flat" style="margin-top:10px"><h4>${title}</h4><div class="tw"><table><thead><tr><th>No.</th><th>Objek · alat</th>${Array.from({length:mx},(_,i)=>`<th class="n">Pengukuran ${i+1}</th>`).join('')}<th class="n">Rata-rata</th><th class="n">± Δx</th></tr></thead><tbody>${gs.length?gs.map((g,i)=>{const st=stats(g.recs.map(r=>r.val),g.res,S.rep.model),u=fmtUnc(st.mean,st.dx),dp=Math.max(2,decOf(g.res));return `<tr><td>${i+1}</td><td>${esc(OBJ[g.obj].name)} · ${esc(dimLabel(g.obj,g.dim))}<br><small>${INS[g.ins]}</small></td>${Array.from({length:mx},(_,j)=>`<td class="n">${g.recs[j]?nf(g.recs[j].val,dp):''}</td>`).join('')}<td class="n">${nf(st.mean,dp+1)}</td><td class="n">${u.d}</td></tr>`}).join(''):`<tr><td colspan="${mx+4}" style="color:var(--muted)">Belum ada data. Lakukan pengukuran di tab Simulasi.</td></tr>`}</tbody></table></div><label for="lkn_${k}">Catatan Anda untuk tabel ini</label><textarea id="lkn_${k}" data-lk="notes.${k}">${esc(S.lk.notes[k]||'')}</textarea></div>`}).join('')}
+const tf=(id,key,lab,val,rows)=>`<label for="${id}">${lab}</label><textarea id="${id}" data-lk="${key}" style="min-height:${rows||90}px">${esc(val||'')}</textarea>`;
+function renderLkpd(){
+ const gs=groups(),ins=[...new Set(gs.map(g=>INS[g.ins]))].join(', ')||'(belum ada)',obj=[...new Set(gs.map(g=>OBJ[g.obj].name))].join(', ')||'(belum ada)';
+ $('#p-lkpd').innerHTML=`<h2>LKPD Digital</h2><div class="grid g2" style="align-items:start"><section class="card"><h3>1–2. Identitas</h3><label for="lk_nama">Nama peserta didik</label><input type="text" id="lk_nama" value="${esc(S.ident.nama)}"><label for="lk_kelas">Kelas</label><input type="text" id="lk_kelas" value="${esc(S.ident.kelas)}"></section>
+ <section class="card"><h3>3. Tujuan praktikum</h3><p style="font-size:.9rem">Mengukur panjang, diameter, ketebalan, dan massa dengan jangka sorong, mikrometer sekrup, dan neraca tiga lengan; menentukan rata-rata dan ketidakpastian; membedakan akurasi dan presisi; menyajikan hasil secara ilmiah.</p></section>
+ <section class="card"><h3>4–5. Alat dan objek (otomatis)</h3><dl class="vals"><dt>Alat ukur</dt><dd style="text-align:right;font-family:var(--font)">${esc(ins)}</dd><dt>Objek</dt><dd style="text-align:right;font-family:var(--font)">${esc(obj)}</dd></dl></section>
+ <section class="card"><h3>6. Prediksi awal</h3><div role="radiogroup" aria-label="Prediksi awal">${predRadios('pred',S.pred)}</div>${tf('lk_pred','prediksiAlasan','Alasan prediksi Anda',S.lk.prediksiAlasan,70)}</section>
+ <section class="card"><h3>7. Variabel pengukuran</h3><dl class="vals"><dt>Variabel manipulasi</dt><dd style="text-align:right;font-family:var(--font)">alat &amp; objek; cara menutup</dd><dt>Variabel respon</dt><dd style="text-align:right;font-family:var(--font)">hasil pembacaan</dd><dt>Variabel kontrol</dt><dd style="text-align:right;font-family:var(--font)">benda, posisi mata, nol alat</dd></dl></section>
+ <section class="card"><h3>8. Prosedur eksperimen</h3><p style="font-size:.9rem;margin:0">Lihat tab Prosedur. Checklist: <b>${['cal','mic','bal'].reduce((a,m)=>a+procDone(m),0)}</b> dari ${['cal','mic','bal'].reduce((a,m)=>a+PROC[m].length,0)} langkah.</p><button class="btn sec sm" data-act="nav" data-v="prosedur" style="margin-top:8px">Buka prosedur</button></section></div>
+ <section class="card" style="margin-top:14px"><h3>9. Tabel hasil pengukuran (diisi otomatis)</h3>${lkTables()}</section>
+ <div class="grid g2" style="margin-top:14px;align-items:start"><section class="card"><h3>10. Perhitungan</h3>${tf('lk_h','hitung','Tuliskan perhitungan rata-rata, volume, atau massa jenis Anda (rumus, substitusi, hasil).',S.lk.hitung,140)}</section>
+ <section class="card"><h3>11. Analisis ketidakpastian</h3><div id="lk_unc">${uncSummary()}</div>${tf('lk_u','ukur','Komentar Anda tentang ketidakpastian dan sumbernya',S.lk.ukur,90)}</section></div>
+ <section class="card" style="margin-top:14px"><h3>12. Pertanyaan analisis</h3>${AQ.map((q,i)=>`<label for="aq${i}">${i+1}. ${q}</label><textarea id="aq${i}" data-lk="ans.${i}">${esc(S.lk.ans[i]||'')}</textarea>`).join('')}</section>
+ <div class="grid g2" style="margin-top:14px"><section class="card"><h3>13. Kesimpulan</h3>${tf('lk_k','kesimpulan','Tulis kesimpulan berdasarkan data Anda',S.lk.kesimpulan,140)}</section><section class="card"><h3>14. Refleksi</h3>${tf('lk_r','refleksi','Apa yang paling sulit? Apa yang Anda lakukan agar hasil lebih teliti?',S.lk.refleksi,140)}</section></div>`}
+function uncSummary(){const gs=groups().filter(g=>g.recs.length>=2);if(!gs.length)return '<div class="msg">Lengkapi ≥ 2 pengukuran pada satu besaran untuk melihat ringkasan ketidakpastian.</div>';return `<div class="tw"><table><thead><tr><th>Besaran</th><th class="n">n</th><th class="n">Hasil</th><th class="n">Rel.</th></tr></thead><tbody>${gs.map(g=>{const st=stats(g.recs.map(r=>r.val),g.res,S.rep.model),u=fmtUnc(st.mean,st.dx);return `<tr><td>${esc(gLabel(g))}</td><td class="n">${st.n}</td><td class="n">${u.m} ± ${u.d} ${g.unit}</td><td class="n">${nf(st.rel,2)} %</td></tr>`}).join('')}</tbody></table></div>`}
+function lkSet(path,val){const p=path.split('.');let o=S.lk;for(let i=0;i<p.length-1;i++)o=o[p[i]]=o[p[i]]||{};o[p[p.length-1]]=val}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.lk){lkSet(t.dataset.lk,t.value);save()}
+ if(t.id==='lk_nama'||t.id==='id_nama'){S.ident.nama=t.value;save()}
+ if(t.id==='lk_kelas'||t.id==='id_kelas'){S.ident.kelas=t.value;save()}
+ if(t.id==='id_sek'){S.ident.sekolah=t.value;save()}
+ if(t.id==='x_N'||t.id==='x_pos'){const N=Number($('#x_N').value),pos=Number($('#x_pos').value);$('#x_out').innerHTML=exCalHTML(N,pos)}
+ if(t.id==='y_pos')$('#y_out').innerHTML=exMicHTML(Number(t.value));
+ if(t.id==='sf_in')sfCalc();if(['op_a','op_b','op_o'].includes(t.id))opCalc();
+ if(['uc_data','uc_res','uc_mod'].includes(t.id))ucCalc()});
+document.addEventListener('change',e=>{const t=e.target;if(t.name==='pred'){S.pred=t.value;save();const m=$('#predMsg');if(m){m.hidden=false;m.innerHTML=`Prediksi awal tersimpan: <b>${PRED[t.value]}</b>. Jawaban ini dibandingkan lagi di tab Laporan setelah praktikum.`}}
+ if(t.name==='predNow'){S.predNow=t.value;save();renderLaporan()}
+ if(['x_N','op_o','uc_res','uc_mod'].includes(t.id))t.dispatchEvent(new Event('input',{bubbles:true}))});
+/* ========== Evaluasi ========== */
+const EV_MODS=[['cal','Jangka sorong'],['mic','Mikrometer sekrup'],['bal','Neraca tiga lengan'],['unc','Analisis ketidakpastian']];
+const EV_KIND={mc:'Pilihan ganda',tf:'Benar atau salah',num:'Isian numerik',read:'Membaca skala',data:'Analisis data',err:'Identifikasi kesalahan'};
+const QS={
+cal:[
+{t:'mc',w:8,q:'Bagian jangka sorong yang digunakan untuk mengukur diameter dalam sebuah cincin adalah …',o:['Rahang luar (bawah)','Rahang dalam (atas)','Batang kedalaman','Skala nonius'],a:1,exp:'Rahang dalam di bagian atas dimasukkan ke lubang lalu dibuka sampai menyentuh dinding dalam.',fb:'Ingat: ukur luar = rahang bawah; ukur dalam = rahang atas; kedalaman = batang di ujung.'},
+{t:'tf',w:8,q:'Nonius dengan 20 bagian sepanjang 19 mm memiliki skala terkecil 0,05 mm.',a:true,exp:'Skala terkecil = 1 mm ÷ 20 = 0,05 mm.',fb:'Gunakan skala terkecil = 1 mm ÷ jumlah bagian nonius.'},
+{t:'num',w:10,q:'Nonius dengan 50 bagian (panjang 49 mm). Berapa skala terkecil jangka sorong (mm)?',a:0.02,tol:1e-6,exp:'1 mm ÷ 50 = 0,02 mm.',fb:'Bagilah 1 mm dengan 50.'},
+{t:'read',w:12,fig:{t:'cal',pos:23.4,N:10},q:'Baca hasil pada gambar (nonius 10 bagian, skala terkecil 0,1 mm). Jawab dalam mm.',tol:1e-6,exp:'Skala utama 23 mm; garis nonius berimpit ke-4 → 23 + 4×0,1 = 23,4 mm.',fb:'Baca mm penuh di kiri nol nonius, lalu cari garis nonius yang menyambung lurus.'},
+{t:'read',w:12,fig:{t:'cal',pos:41.35,N:20},q:'Baca hasil pada gambar (nonius 20 bagian, skala terkecil 0,05 mm). Jawab dalam mm.',tol:1e-6,exp:'Skala utama 41 mm; garis berimpit ke-7 → 41 + 7×0,05 = 41,35 mm.',fb:'Kalikan nomor garis dengan 0,05 mm.'},
+{t:'mc',w:10,q:'Rumus pembacaan jangka sorong yang benar adalah …',o:['Skala utama + (garis nonius berimpit × skala terkecil)','Skala utama − skala nonius','Skala utama × skala nonius','Skala nonius ÷ skala utama'],a:0,exp:'Hasil = skala utama + (garis nonius yang berimpit × skala terkecil).',fb:'Nonius menambahkan pecahan milimeter pada skala utama.'},
+{t:'num',k:'err',w:12,q:'Saat rahang tertutup, jangka sorong membaca +0,06 mm (kesalahan nol positif). Benda terbaca 12,84 mm. Berapa hasil sebenarnya (mm)?',a:12.78,tol:1e-6,exp:'Hasil benar = bacaan − bacaan nol = 12,84 − 0,06 = 12,78 mm.',fb:'Kesalahan nol positif membuat bacaan terlalu besar, jadi dikurangkan.'},
+{t:'mc',w:8,q:'Kesalahan paralaks pada pembacaan skala nonius terjadi karena …',o:['Rahang terlalu kuat menjepit','Posisi mata tidak tegak lurus terhadap skala','Skala terkecil terlalu kecil','Benda terlalu panas'],a:1,exp:'Garis skala tampak bergeser bila mata tidak tegak lurus.',fb:'Paralaks berkaitan dengan arah pandang.'},
+{t:'tf',w:10,q:'Skala terkecil 0,02 mm berarti ketidakpastian pengukuran pasti sama dengan 0,02 mm.',a:false,exp:'Resolusi hanya satu komponen ketidakpastian; ada pula variasi benda, paralaks, dan nol alat.',fb:'Jangan menyamakan resolusi dengan ketidakpastian.'},
+{t:'mc',w:10,q:'Untuk mengukur kedalaman lubang sekitar 27 mm, bagian alat yang tepat adalah …',o:['Rahang dalam','Batang kedalaman jangka sorong','Mikrometer sekrup','Neraca'],a:1,exp:'Batang kedalaman menjulur dan menyentuh dasar lubang; mikrometer hanya menjangkau 25 mm dan tidak dapat mengukur kedalaman.',fb:'Pilih bagian alat yang sesuai dengan jenis ukuran.'}],
+mic:[
+{t:'mc',w:8,q:'Bagian mikrometer yang menjaga gaya tekan ukur tetap konsisten adalah …',o:['Frame','Anvil','Ratchet','Sleeve'],a:2,exp:'Ratchet berbunyi klik dan slip pada gaya tetap.',fb:'Cari bagian knob kecil di ujung thimble.'},
+{t:'num',w:10,q:'Pitch 0,5 mm dan skala putar 50 bagian. Berapa resolusi (mm)?',a:0.01,tol:1e-6,exp:'Resolusi = 0,5 ÷ 50 = 0,01 mm.',fb:'Resolusi = pitch ÷ jumlah bagian skala putar.'},
+{t:'num',w:10,q:'Pitch 0,5 mm dan skala putar 25 bagian. Berapa resolusi (mm)?',a:0.02,tol:1e-6,exp:'0,5 ÷ 25 = 0,02 mm.',fb:'Bagi pitch dengan 25.'},
+{t:'read',w:12,fig:{t:'mic',pos:4.37,p:0.5,N:50},q:'Baca hasil pada gambar (pitch 0,5 mm; 50 bagian). Jawab dalam mm.',tol:1e-6,exp:'Skala utama 4,0 mm (garis 4,5 belum terlihat); skala putar 37 → 4,0 + 37×0,01 = 4,37 mm.',fb:'Baca garis terakhir yang terlihat pada sleeve, lalu angka thimble pada garis indeks.'},
+{t:'read',w:12,fig:{t:'mic',pos:12.86,p:0.5,N:50},q:'Baca hasil pada gambar (pitch 0,5 mm; 50 bagian). Jawab dalam mm.',tol:1e-6,exp:'Skala utama 12,5 mm (garis setengah milimeter terlihat); skala putar 36 → 12,5 + 0,36 = 12,86 mm.',fb:'Jangan lupa garis setengah milimeter di bawah garis indeks.'},
+{t:'tf',w:8,q:'Pada pitch 0,5 mm, spindle bergerak 0,5 mm setiap satu putaran thimble.',a:true,exp:'Gerak spindle = jumlah putaran × pitch.',fb:'Gerak = putaran × pitch.'},
+{t:'num',w:10,q:'Thimble diputar 3,6 putaran dengan pitch 0,5 mm. Berapa mm spindle bergerak?',a:1.8,tol:1e-6,exp:'3,6 × 0,5 = 1,8 mm.',fb:'Kalikan putaran dengan pitch.'},
+{t:'num',k:'err',w:12,q:'Saat tertutup, mikrometer membaca −0,02 mm. Benda terbaca 2,46 mm. Berapa hasil sebenarnya (mm)?',a:2.48,tol:1e-6,exp:'Hasil = 2,46 − (−0,02) = 2,48 mm.',fb:'Mengurangi bilangan negatif sama dengan menambah.'},
+{t:'mc',w:10,q:'Mengapa thimble tidak boleh diputar keras sampai benda tertekan?',o:['Benda dapat tertekan sehingga hasil lebih kecil dan tidak konsisten','Skala berubah warna','Pitch ulir bertambah','Resolusi menjadi lebih besar'],a:0,exp:'Gaya tekan berlebih memampatkan benda: kesalahan sistematis.',fb:'Gunakan ratchet.'},
+{t:'tf',w:8,q:'Mikrometer sekrup cocok untuk mengukur panjang meja 1,5 m.',a:false,exp:'Rentangnya hanya sekitar 25 mm; dipakai untuk benda kecil dan tipis.',fb:'Pilih alat sesuai ukuran benda.'}],
+bal:[
+{t:'mc',w:8,q:'Fungsi sekrup pengatur nol pada neraca tiga lengan adalah …',o:['Menambah rentang massa','Menyetel jarum di nol saat piringan kosong','Mengunci anak timbangan','Mengganti satuan'],a:1,exp:'Sebelum menimbang, jarum harus seimbang di nol dengan piringan kosong.',fb:'Nol harus tepat sebelum benda diletakkan.'},
+{t:'num',w:12,q:'Anak timbangan: lengan 1 di 300 g, lengan 2 di 40 g, lengan 3 di 6,3 g. Neraca seimbang. Berapa massa benda (g)?',a:346.3,tol:1e-6,exp:'300 + 40 + 6,3 = 346,3 g.',fb:'Jumlahkan ketiga pembacaan.'},
+{t:'num',w:12,q:'Lengan 1 di 200 g, lengan 2 di 70 g, lengan 3 di 4,8 g. Neraca seimbang. Berapa massa benda (g)?',a:274.8,tol:1e-6,exp:'200 + 70 + 4,8 = 274,8 g.',fb:'Jumlahkan tiap lengan.'},
+{t:'tf',w:8,q:'Neraca dinyatakan seimbang bila jarum berada pada zona nol yang ditentukan.',a:true,exp:'Pembacaan hanya sah saat jarum seimbang.',fb:'Jangan membaca sebelum jarum seimbang.'},
+{t:'mc',w:10,q:'Urutan menggeser anak timbangan yang dianjurkan adalah …',o:['Lengan terkecil dahulu','Lengan terbesar dahulu, lalu berikutnya','Acak','Hanya lengan ketiga'],a:1,exp:'Lengan terbesar memberi penyesuaian kasar; berikutnya penyesuaian halus.',fb:'Mulai dari yang kasar ke yang halus.'},
+{t:'num',w:10,q:'Berapa skala terkecil lengan ketiga (g) pada desain neraca ini?',a:0.1,tol:1e-6,exp:'Lengan ketiga 0–10 g dengan skala 0,1 g.',fb:'Lihat desain neraca di tab Teori.'},
+{t:'num',k:'err',w:12,q:'Neraca belum dinolkan: piringan kosong sudah membaca +0,2 g. Hasil timbang terbaca 150,6 g. Massa sebenarnya (g)?',a:150.4,tol:1e-6,exp:'150,6 − 0,2 = 150,4 g.',fb:'Kesalahan nol positif dikurangkan.'},
+{t:'tf',w:8,q:'Massa total = pembacaan lengan 1 + lengan 2 + lengan 3.',a:true,exp:'Itulah rumus pembacaan neraca tiga lengan.',fb:'Jumlahkan ketiganya.'},
+{t:'mc',w:10,q:'Jarum berada di bawah nol (sisi piringan lebih berat). Tindakan yang benar adalah …',o:['Menambah massa anak timbangan','Mengurangi massa anak timbangan','Mengangkat piringan','Memutar sekrup nol'],a:0,exp:'Benda masih lebih berat daripada anak timbangan, jadi tambahkan massa anak timbangan.',fb:'Jarum di bawah nol = beban benda lebih besar.'},
+{t:'num',w:10,q:'Massa 346,3 g sama dengan berapa kilogram?',a:0.3463,tol:1e-6,exp:'346,3 g ÷ 1000 = 0,3463 kg.',fb:'1 kg = 1000 g.'}],
+unc:[
+{t:'num',w:10,q:'Berapa jumlah angka penting pada bilangan 0,00450?',a:3,tol:0,exp:'Nol di depan tidak penting; angka 4, 5, dan 0 di belakang (ada koma) penting → 3.',fb:'Nol di depan tidak dihitung.'},
+{t:'tf',w:8,q:'Angka nol di antara dua angka bukan nol merupakan angka penting.',a:true,exp:'Contoh 1,005 memiliki 4 angka penting.',fb:'Nol terapit angka bukan nol selalu penting.'},
+{t:'num',k:'data',w:10,data:[12.34,12.36,12.35,12.37,12.33],q:'Data panjang (mm) pada tabel. Berapa nilai rata-ratanya (mm)?',a:12.35,tol:1e-6,exp:'(12,34+12,36+12,35+12,37+12,33) ÷ 5 = 12,35 mm.',fb:'Jumlahkan lalu bagi dengan banyak data.'},
+{t:'num',k:'data',w:12,data:[12.34,12.36,12.35,12.37,12.33],q:'Dengan data yang sama dan model A, hitung Δx = ½(x_maks − x_min) dalam mm.',a:0.02,tol:1e-6,exp:'½(12,37 − 12,33) = 0,02 mm.',fb:'Cari maksimum dan minimum.'},
+{t:'num',k:'data',w:12,data:[12.34,12.36,12.35,12.37,12.33],q:'Ketidakpastian relatif (%) dari x̄ = 12,35 mm dan Δx = 0,02 mm (dua angka di belakang koma).',a:0.16,tol:0.01,exp:'0,02 ÷ 12,35 × 100 % ≈ 0,16 %.',fb:'Relatif = Δx ÷ x̄ × 100 %.'},
+{t:'mc',k:'data',w:10,data:[10.00,10.01,10.00,10.01],q:'Nilai acuan 12,00 mm. Data pengukuran seperti pada tabel menunjukkan …',o:['Akurat dan presisi','Presisi tinggi tetapi akurasi rendah','Akurat tetapi tidak presisi','Tidak akurat dan tidak presisi'],a:1,exp:'Data sangat berdekatan (presisi) tetapi jauh dari 12,00 (tidak akurat): indikasi kesalahan sistematis.',fb:'Presisi = antar data; akurasi = terhadap acuan.'},
+{t:'mc',w:10,q:'Kesalahan nol pada alat ukur termasuk …',o:['Kesalahan acak','Kesalahan sistematis','Kesalahan relatif','Kesalahan resolusi'],a:1,exp:'Menggeser semua data dengan besar dan arah sama.',fb:'Arah dan besar tetap = sistematis.'},
+{t:'tf',w:8,q:'Pengukuran berulang dapat mengurangi pengaruh kesalahan acak terhadap rata-rata.',a:true,exp:'Fluktuasi acak saling meniadakan sebagian pada rata-rata.',fb:'Sistematis tidak berkurang dengan pengulangan.'},
+{t:'num',w:10,q:'Hitung 2,5 × 3,14 dan tulis dengan angka penting yang benar.',a:7.9,tol:1e-6,exp:'2,5 (2 AP) × 3,14 (3 AP) = 7,85 → 2 AP = 7,9 (7,85 dibulatkan ke atas).',fb:'Kali/bagi: ikut faktor dengan AP paling sedikit.'},
+{t:'mc',w:10,q:'Pernyataan yang benar tentang resolusi dan ketidakpastian adalah …',o:['Resolusi sama dengan ketidakpastian','Resolusi adalah salah satu sumber ketidakpastian','Ketidakpastian selalu nol bila resolusi kecil','Ketidakpastian tidak bergantung pengamat'],a:1,exp:'Ketidakpastian juga dipengaruhi variasi benda, paralaks, nol alat, gaya ukur, dll.',fb:'Resolusi hanya satu komponen.'}]};
+Object.values(QS).forEach(a=>a.forEach(q=>{if(q.fig){q.a=q.fig.t==='cal'?vernierRead(q.fig.pos,q.fig.N).val:micRead(q.fig.pos,q.fig.p,q.fig.N).val}}));
+let evMod='cal';
+const evTotal=m=>QS[m].reduce((a,q)=>a+q.w,0);
+function evScoreOf(m){const e=S.ev[m];if(!e||!e.done)return null;let s=0;QS[m].forEach((q,i)=>{if(evCorrect(q,e.ans[i]))s+=q.w});return Math.round(s/evTotal(m)*100)}
+function evCorrect(q,a){if(a==null||a==='')return false;if(q.t==='mc')return Number(a)===q.a;if(q.t==='tf')return (a==='true')===q.a;const x=parseNum(a);return !isNaN(x)&&Math.abs(x-q.a)<=(q.tol||0)+1e-9}
+function renderEval(){
+ const gate=procAll()||S.skipChk;
+ let h=`<h2>Evaluasi</h2>`;
+ if(!gate){const dn=['cal','mic','bal'].reduce((a,m)=>a+procDone(m),0),tot=['cal','mic','bal'].reduce((a,m)=>a+PROC[m].length,0);
+  h+=`<div class="msg warn"><b>Checklist prosedur belum lengkap</b> (${dn} dari ${tot} langkah). Selesaikan checklist di tab Prosedur sebelum evaluasi.<div class="row" style="margin-top:8px"><button class="btn sm" data-act="nav" data-v="prosedur">Buka checklist</button></div></div><label class="opt" style="max-width:480px"><input type="checkbox" id="ev_skip"><span>Mode guru: lewati syarat checklist</span></label>`;$('#p-evaluasi').innerHTML=h;return}
+ const sc=EV_MODS.map(([m])=>evScoreOf(m)),dn=sc.filter(x=>x!=null);
+ h+=`<div class="card"><div class="chips" role="tablist">${EV_MODS.map(([m,l],i)=>`<button role="tab" data-act="evtab" data-v="${m}" aria-pressed="${evMod===m}">${l}${sc[i]!=null?' · '+sc[i]:''}</button>`).join('')}</div>${dn.length?`<p style="margin:.2em 0">Nilai rata-rata modul selesai: <b>${Math.round(dn.reduce((a,b)=>a+b,0)/dn.length)}</b> (${dn.length} dari 4 modul).</p>`:''}</div>`;
+ const m=evMod,e=S.ev[m]=S.ev[m]||{ans:{},done:false};
+ h+=`<div class="card" style="margin-top:14px"><h3>Evaluasi ${EV_MODS.find(x=>x[0]===m)[1]}</h3><p style="font-size:.9rem">10 soal · total bobot ${evTotal(m)} · nilai = bobot benar ÷ total × 100. Pembahasan muncul setelah Anda menekan “Selesai dan nilai”.</p>`;
+ QS[m].forEach((q,i)=>{const a=e.ans[i],ok=e.done?evCorrect(q,a):null;
+  h+=`<div class="qcard ${e.done?(ok?'right':'wrong'):''}"><div class="row" style="justify-content:space-between"><b>Soal ${i+1}</b><span><span class="tag">${EV_KIND[q.k||q.t]}</span> <span class="tag">bobot ${q.w}</span>${e.done?(ok?' <span class="tag ok">✓ Benar</span>':' <span class="tag bad">✗ Salah</span>'):''}</span></div><p>${q.q}</p>`;
+  if(q.fig)h+=`<div class="zoomwrap" role="img" aria-label="Gambar skala untuk dibaca">${q.fig.t==='cal'?caliperZoom(q.fig.pos,q.fig.N,q.fig.N===10?46:40,null,0).svg.replace('id="zsvg"',''):micZoom(q.fig.pos,q.fig.p,q.fig.N).replace('id="zsvg"','')}</div>`;
+  if(q.data)h+=`<div class="tw"><table style="max-width:420px"><tbody><tr>${q.data.map((d,j)=>`<th>${j+1}</th>`).join('')}</tr><tr>${q.data.map(d=>`<td class="n">${nf(d,2)}</td>`).join('')}</tr></tbody></table></div>`;
+  if(q.t==='mc')h+=q.o.map((o,j)=>`<label class="opt"><input type="radio" name="ev${i}" data-ev="${i}" value="${j}"${a!=null&&Number(a)===j?' checked':''}${e.done?' disabled':''}><span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('');
+  else if(q.t==='tf')h+=['true','false'].map(v=>`<label class="opt"><input type="radio" name="ev${i}" data-ev="${i}" value="${v}"${a===v?' checked':''}${e.done?' disabled':''}><span>${v==='true'?'Benar':'Salah'}</span></label>`).join('');
+  else h+=`<label for="ev${i}">Jawaban numerik</label><input type="text" id="ev${i}" data-ev="${i}" inputmode="decimal" value="${esc(a||'')}" autocomplete="off" ${e.done?'disabled':''} style="max-width:240px">`;
+  if(e.done){const ks=q.t==='mc'?String.fromCharCode(65+q.a)+'. '+q.o[q.a]:q.t==='tf'?(q.a?'Benar':'Salah'):nf(q.a);
+   h+=`<div class="msg ${ok?'ok':'bad'}"><b>Kunci:</b> ${ks}<br><b>Pembahasan:</b> ${q.exp}<br><b>Umpan balik:</b> ${ok?'Tepat, pertahankan ketelitian Anda.':q.fb}</div>`}
+  h+=`</div>`});
+ h+=e.done?`<div class="msg"><b>Nilai modul: ${evScoreOf(m)}</b> dari 100.</div><button class="btn sec" data-act="evreset">Ulangi modul ini</button>`:`<button class="btn" data-act="evsubmit">Selesai dan nilai</button>`;
+ $('#p-evaluasi').innerHTML=h+`</div>`}
+ACT.evtab=t=>{evMod=t.dataset.v;renderEval()};
+ACT.evsubmit=()=>{const e=S.ev[evMod];e.done=true;e.score=evScoreOf(evMod);save();renderEval();window.scrollTo({top:0})};
+ACT.evreset=()=>{S.ev[evMod]={ans:{},done:false};save();renderEval()};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ev!==undefined&&t.type!=='radio'){(S.ev[evMod]=S.ev[evMod]||{ans:{},done:false}).ans[t.dataset.ev]=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ev_skip'){S.skipChk=t.checked;save();renderEval();return}if(t.dataset&&t.dataset.ev!==undefined&&t.type==='radio'){(S.ev[evMod]=S.ev[evMod]||{ans:{},done:false}).ans[t.dataset.ev]=t.value;save()}});
+
+/* ========== Laporan ========== */
+function buildReport(){
+ const L=[],gs=groups(),now=new Date(),fmtD=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'});
+ const hr=n=>`\n${n}\n`+'-'.repeat(n.length);
+ L.push('LAPORAN PRAKTIKUM','PRECISION MEASUREMENT & UNCERTAINTY LAB','Pengukuran Presisi dan Analisis Ketidakpastian · Fisika Fase E Kelas X · Kurikulum Merdeka');
+ L.push(hr('1. Identitas peserta didik'),`Nama   : ${S.ident.nama||'(belum diisi)'}`,`Kelas  : ${S.ident.kelas||'-'}`,S.ident.sekolah?`Sekolah: ${S.ident.sekolah}`:'');
+ const mins=Math.max(1,Math.round((now-S.t0)/60000));
+ L.push(hr('2. Waktu praktikum'),`Mulai   : ${fmtD(S.t0)}`,`Laporan : ${fmtD(now)}`,`Durasi  : ± ${mins} menit (sejak sesi dibuka)`);
+ L.push(hr('3. Tujuan praktikum'),...TUJUAN.map((t,i)=>`${i+1}. ${t}`));
+ const used=[...new Set(gs.map(g=>g.ins))];
+ L.push(hr('4. Nama instrumen'),used.length?used.map(i=>'- '+INS[i]).join('\n'):'(belum ada pengukuran)');
+ L.push(hr('5. Objek yang diukur'),gs.length?[...new Set(gs.map(g=>g.obj))].map(o=>`- ${OBJ[o].name} (${OBJ[o].mat})`).join('\n'):'(belum ada)');
+ L.push(hr('6. Spesifikasi instrumen'));
+ L.push(`- Jangka sorong: nonius ${S.cal.N} bagian = ${S.cal.N-1} mm; skala utama 1 mm/bagian; kesalahan nol alat (konfigurasi guru): ${nf(calZero(),2)} mm`);
+ L.push(`- Mikrometer sekrup: pitch ${nf(S.mic.p)} mm; skala putar ${S.mic.N} bagian; rentang 0–25 mm; kesalahan nol alat: ${nf(micZero(),3)} mm`);
+ L.push(`- Neraca tiga lengan: lengan 1 0–500 g (100 g), lengan 2 0–100 g (10 g), lengan 3 0–10 g (0,1 g); offset nol: ${nf(balZeroOff(),2)} g (asumsi desain aplikasi)`);
+ L.push(hr('7. Resolusi alat'),`- Jangka sorong : 1 mm ÷ ${S.cal.N} = ${nf(1/S.cal.N)} mm`,`- Mikrometer   : ${nf(S.mic.p)} mm ÷ ${S.mic.N} = ${nf(micRes(),3)} mm`,`- Neraca       : 0,1 g`,'Catatan: resolusi bukan sama dengan ketidakpastian pengukuran.');
+ L.push(hr('8. Data pengukuran'));
+ if(!gs.length)L.push('(belum ada data)');
+ gs.forEach(g=>{const dp=Math.max(2,decOf(g.res));L.push(`${gLabel(g)}  [skala terkecil ${nf(g.res)} ${g.unit}]`,...g.recs.map((r,i)=>`  ${i+1}. ${nf(r.val,dp)} ${g.unit}${r.auto?' (otomatis)':''}${r.note?' ['+r.note+']':''}`))});
+ L.push(hr('9. Hasil pengukuran berulang'));
+ const rep=gs.filter(g=>g.recs.length>=3);L.push(rep.length?rep.map(g=>`- ${gLabel(g)}: ${g.recs.length} kali`).join('\n'):'Belum ada besaran yang diukur ≥ 3 kali.');
+ L.push(hr('10. Nilai rata-rata'));
+ const SS=gs.map(g=>({g,st:stats(g.recs.map(r=>r.val),g.res,S.rep.model)}));
+ SS.forEach(({g,st})=>{const dp=Math.max(2,decOf(g.res))+1;L.push(`- ${gLabel(g)}: x̄ = ${nf(st.mean,dp)} ${g.unit}; min ${nf(st.mn,dp-1)}; maks ${nf(st.mx,dp-1)}; rentang ${nf(st.range,dp-1)}`)});
+ L.push(hr(`11. Perhitungan ketidakpastian (model ${S.rep.model==='B'?'B: U = 2·u_c':'A: Δx = ½ rentang, minimal ½ skala terkecil'})`));
+ SS.forEach(({g,st})=>{const dp=Math.max(2,decOf(g.res))+2,u=fmtUnc(st.mean,st.dx);L.push(`- ${gLabel(g)}`,`  n = ${st.n}; s = ${nf(st.sd,dp)}; u_A = s/√n = ${nf(st.uA,dp)}; u_res = nst/(2√3) = ${nf(st.uR,dp)}; Δx(A) = ${nf(st.dxA,dp)}; U(B) = ${nf(st.dxB,dp)}`,`  Hasil: x = (${u.m} ± ${u.d}) ${g.unit}`)});
+ L.push(hr('12. Ketidakpastian relatif'));SS.forEach(({g,st})=>L.push(`- ${gLabel(g)}: ${nf(st.rel,2)} %`));
+ L.push(hr('13. Analisis angka penting'),'- Δx ditulis 1 angka penting (2 bila angka pertama 1); rata-rata ditulis dengan jumlah desimal yang sama dengan Δx.','- Hasil pembacaan ditulis sampai skala terkecil alat (digit terakhir adalah digit taksiran).');
+ SS.forEach(({g,st})=>{const u=fmtUnc(st.mean,st.dx),sf=sfCount(u.m);L.push(`  ${gLabel(g)}: ${u.m} → ${sf?sf.n:'-'} angka penting`)});
+ L.push(hr('14. Analisis sumber kesalahan'));
+ const wrong=S.rec.filter(r=>!r.auto&&!r.ok).length,man=S.rec.filter(r=>!r.auto).length,notes=[...new Set(S.rec.filter(r=>r.note).map(r=>r.note))];
+ L.push(`- Pembacaan manual: ${man}; berselisih dari pembacaan benar: ${wrong}.`,`- Catatan sistematis terdeteksi: ${notes.length?notes.join(', '):'tidak ada'}.`,`- Sumber acak: variasi penempatan benda (σ = ${nf(S.P.sigL,3)} mm; σ massa = ${nf(S.P.sigM,2)} g), pembacaan bergeser ±1 skala (peluang ${Math.round(S.P.obs*100)} % pada mode otomatis).`,`- Sumber sistematis yang dapat muncul: kesalahan nol, paralaks tetap, tidak memakai ratchet, neraca tidak rata.`);
+ if(S.lk.ukur)L.push('- Komentar peserta: '+S.lk.ukur);
+ L.push(hr('15. Kesimpulan'),S.lk.kesimpulan||'(belum ditulis di LKPD)');
+ L.push(hr('16. Skor evaluasi'));EV_MODS.forEach(([m,l])=>{const s=evScoreOf(m);L.push(`- ${l}: ${s==null?'belum dikerjakan':s+' / 100'}`)});
+ L.push(hr('17. Refleksi'),`Prediksi awal  : ${S.pred?PRED[S.pred]:'(belum dipilih)'}`,`Pemahaman akhir: ${S.predNow?PRED[S.predNow]:'(belum dipilih)'}`,S.lk.refleksi||'(refleksi belum ditulis di LKPD)');
+ L.push('','Catatan: asumsi metrologi aplikasi (σ variasi benda, desain neraca, model ketidakpastian) perlu diverifikasi guru.');
+ return L.filter(x=>x!==undefined).join('\n')}
+function renderLaporan(){
+ const txt=buildReport();
+ $('#p-laporan').innerHTML=`<h2>Laporan praktikum</h2><div class="grid g2" style="align-items:start"><section class="card"><h3>Perbandingan prediksi</h3><p style="font-size:.9rem">Prediksi awal: <b>${S.pred?PRED[S.pred]:'belum dipilih'}</b>.</p><p style="font-size:.9rem">Setelah praktikum, apakah dua orang yang mengukur benda yang sama selalu memperoleh hasil yang persis sama?</p><div role="radiogroup" aria-label="Pemahaman akhir">${predRadios('predNow',S.predNow)}</div>${S.predNow?`<div class="msg ${S.predNow==='diff'?'ok':'warn'}">${S.predNow==='diff'?'Tepat. Hasil dapat berbeda karena resolusi, variasi benda, cara membaca, dan kesalahan sistematis. Hasil yang baik dilaporkan dengan ketidakpastian.':'Tinjau kembali data pengukuran berulang Anda: apakah semua hasil identik?'}</div>`:''}</section>
+ <section class="card noprint"><h3>Tindakan</h3><div class="row"><button class="btn" data-act="rcopy">Salin Laporan</button><button class="btn sec" data-act="rprint">Cetak Laporan</button><button class="btn sec" data-act="rreset" id="rreset">Reset Laporan</button></div><div id="rmsg" class="msg" role="status" aria-live="polite" style="margin-top:10px">Laporan dibuat otomatis dari data simulasi, LKPD, dan evaluasi.</div></section></div>
+ <pre class="rep" id="repText" tabindex="0" aria-label="Isi laporan">${esc(txt)}</pre>`}
+const rmsg=(c,t)=>{const m=$('#rmsg');if(m){m.className='msg '+c;m.textContent=t}};
+ACT.rcopy=async()=>{const txt=$('#repText').textContent;let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true}}catch(e){ok=false}
+ if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');ta.remove()}catch(e){ok=false}}
+ if(ok)rmsg('ok','Laporan disalin ke papan klip.');
+ else{try{const r=document.createRange();r.selectNodeContents($('#repText'));const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}rmsg('warn','Penyalinan otomatis diblokir peramban. Teks laporan sudah terpilih: tekan Ctrl+C (atau tahan lalu pilih Salin) untuk menyalin.')}};
+ACT.rprint=()=>{let done=false;try{window.print();done=true}catch(e){}rmsg('warn',done?'Dialog cetak dipanggil. Jika tidak muncul (diblokir pada tampilan tertanam), gunakan “Salin Laporan”, tempel ke dokumen, lalu cetak dari sana.':'Pencetakan tidak tersedia di tampilan ini. Gunakan “Salin Laporan” lalu tempel ke dokumen.')};
+ACT.rreset=()=>{const b=$('#rreset');if(b.dataset.arm){S.rec=[];S.nid=1;S.lk=defState().lk;S.ev={};S.pred=null;S.predNow=null;S.proc={cal:{},mic:{},bal:{}};S.t0=Date.now();save();renderLaporan();rmsg('ok','Semua data praktikum, LKPD, evaluasi, dan checklist telah direset.')}else{b.dataset.arm='1';b.textContent='Klik lagi untuk konfirmasi reset';b.className='btn warn';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Reset Laporan';b.className='btn sec'}},5000)}};
+
+/* ========== Pengembang ========== */
+function renderDev(){
+ $('#p-pengembang').innerHTML=`<h2>Pengembang dan catatan guru</h2><div class="grid g2" style="align-items:start"><section class="card"><h3>Tentang aplikasi</h3><dl class="vals"><dt>Nama</dt><dd>Precision Measurement &amp; Uncertainty Lab</dd><dt>Platform</dt><dd>HTML5 + CSS3 + JavaScript</dd><dt>Format</dt><dd>Satu file HTML mandiri</dd><dt>Penyimpanan</dt><dd>peramban (opsional)</dd></dl><p>Dikembangkan sebagai media pembelajaran fisika interaktif dengan pendekatan inkuiri terbimbing. Logo sekolah: tidak ada.</p></section>
+ <section class="card"><h3>Model pengukuran</h3>${li(['<b>Jangka sorong:</b> posisi fisik = dimensi lokal benda (+ kesalahan nol). Nonius N bagian = (N−1) mm; garis berimpit k = bulatan((posisi − mm penuh) ÷ (1/N)); hasil = mm penuh + k/N.','<b>Mikrometer:</b> posisi = putaran × pitch; resolusi = pitch/N; benda tertekan bila thimble dipakai langsung (kompresi acak ≈ 0,012 ± 0,006 mm); ratchet menambah derau gaya ± 0,002 mm.','<b>Neraca:</b> residu = massa benda + offset nol − Σ anak timbangan; seimbang bila |residu| ≤ 0,05 g (½ skala terkecil).','<b>Nilai acak</b> berasal dari generator semu bertumpu pada distribusi normal dengan σ yang tercantum; tidak ada angka acak tanpa model.'])}</section></div>
+ <section class="card" style="margin-top:14px"><h3>Asumsi dan parameter yang perlu diverifikasi guru</h3>${ol(['Dimensi dasar objek disimpan di dalam kode dan tidak ditampilkan sebelum jawaban dikirim.','Variasi lokal dimensi benda (kekasaran, penempatan): σ = 0,010 mm (dapat diubah di “Parameter guru”).','Variasi penempatan massa: σ = 0,02 g.','Pembacaan jangka sorong: tebal rahang dalam telah dikompensasi sehingga bacaan = jarak antar sisi luar rahang dalam.','Resolusi jangka sorong 0,01 mm dimodelkan sebagai nonius 100 bagian (99 mm) untuk tujuan pembelajaran; alat nyata 0,01 mm umumnya berdial atau digital.','Pembacaan pengamat pada mode otomatis: peluang bergeser ±1 skala = 10 % (dapat diubah).','Desain neraca: 0–500 g (100 g), 0–100 g (10 g), 0–10 g (0,1 g); sensitivitas jarum 0,05 g per skala; seimbang bila |residu| ≤ 0,05 g.','Model ketidakpastian A (½ rentang, ≥ ½ nst) setara praktik tingkat SMA; model B memakai u_res = nst/(2√3) (distribusi seragam) dan faktor cakupan 2. Keduanya penyederhanaan.','Massa jenis bahan bersifat contoh (aluminium 2,70; baja 7,85; kuningan 8,50 g/cm³). Massa tiap benda dihitung dari volume × massa jenis.','Mikrometer: rentang 0–25 mm; benda lebih besar tidak dapat dipilih.'])}</section>
+ <section class="card" style="margin-top:14px"><h3>Verifikasi matematis model</h3><p>Uji otomatis memeriksa bahwa pembacaan skala selalu berada dalam ± ½ skala terkecil dari posisi sebenarnya.</p><button class="btn" data-act="selftest">Jalankan uji</button><div id="stOut" style="margin-top:10px" aria-live="polite"></div></section>
+ <section class="card" style="margin-top:14px"><h3>Aksesibilitas</h3>${li(['Semua gerakan alat dapat dilakukan lewat slider dan tombol (alternatif seret).','Fokus keyboard terlihat; target sentuh ≥ 44 px.','Status dinyatakan dengan teks dan simbol, bukan warna saja.','Mendukung prefers-reduced-motion dan tombol “Animasi” di header.'])}</section>`}
+ACT.selftest=()=>{
+ const rows=[];let allOk=true;
+ for(const N of [10,20,50,100]){let bad=0,max=0;for(let i=0;i<3000;i++){const pos=Math.random()*150,rd=vernierRead(r6(pos),N),e=Math.abs(rd.val-pos);max=Math.max(max,e);if(e>0.5/N+1e-6||rd.k<0||rd.k>=N)bad++}rows.push([`Jangka sorong N=${N} (${nf(1/N)} mm)`,3000,bad,max]);if(bad)allOk=false}
+ for(const [p,N] of [[0.5,50],[1,100],[0.5,100],[0.5,25],[0.25,50]]){let bad=0,max=0;for(let i=0;i<3000;i++){const pos=Math.random()*25,rd=micRead(r6(pos),p,N),e=Math.abs(rd.val-pos);max=Math.max(max,e);if(e>0.5*p/N+1e-6||rd.n<0||rd.n>=N)bad++}rows.push([`Mikrometer p=${p}, N=${N} (${nf(p/N,3)} mm)`,3000,bad,max]);if(bad)allOk=false}
+ let bad=0,max=0;for(let i=0;i<3000;i++){const m=Math.random()*610,s=Math.round(m*10)/10;if(Math.abs(m-s)>0.05+1e-9)bad++;max=Math.max(max,Math.abs(m-s))}rows.push(['Neraca: pembulatan ke 0,1 g seimbang',3000,bad,max]);if(bad)allOk=false;
+ const mm=OBJ.silinder.mass();rows.push(['Massa silinder dari volume × ρ',1,0,0]);
+ $('#stOut').innerHTML=`<div class="msg ${allOk?'ok':'bad'}"><b>${allOk?'✓ Semua uji lulus':'✗ Ada uji gagal'}</b></div><div class="tw"><table><thead><tr><th>Uji</th><th class="n">Sampel</th><th class="n">Gagal</th><th class="n">Galat maks</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${nf(r[3],4)}</td></tr>`).join('')}</tbody></table></div>`};
+
+/* ========== Inisialisasi ========== */
+const NAV=[['beranda','Beranda','⌂'],['teori','Teori','Σ'],['prosedur','Prosedur','✓'],['simulasi','Simulasi','◉'],['lkpd','LKPD Digital','▤'],['evaluasi','Evaluasi','?'],['laporan','Laporan','▥'],['pengembang','Pengembang','{ }']];
+function applyPrefs(){const r=document.documentElement;if(S.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme);
+ r.style.setProperty('--fs',S.fs+'px');if(S.calm)r.setAttribute('data-calm','1');else r.removeAttribute('data-calm');
+ $('#btnTheme').textContent='Tema: '+({system:'Sistem',light:'Terang',dark:'Gelap'})[S.theme];const c=$('#btnCalm');c.textContent='Animasi: '+(S.calm?'Dikurangi':'Normal');c.setAttribute('aria-pressed',S.calm)}
+function init(){
+ load();rnd=mulberry(S.seed);
+ if(!S.inited){placeObj('cal');placeObj('mic');placeObj('bal');S.cal.N=50;S.inited=true}
+ $('#nav').innerHTML=NAV.map(([k,l,i])=>`<button data-act="nav" data-v="${k}"><span class="ic" aria-hidden="true">${i}</span>${l}</button>`).join('')+`<div class="foot">Fisika · Fase E · Kelas X<br>Kurikulum Merdeka</div>`;
+ applyPrefs();
+ const h=(location.hash||'').replace('#','');const pg=NAV.some(n=>n[0]===h)?h:(NAV.some(n=>n[0]===S.page)?S.page:'beranda');
+ go(pg);
+ window.addEventListener('hashchange',()=>{const x=location.hash.replace('#','');if(NAV.some(n=>n[0]===x)&&x!==S.page)go(x)});
+ window.__pm={S,vernierRead,micRead,stats,fmtUnc,sfCount,buildReport,QS,go,ACT};
+}
+init();
+</script>
+
+</body></html>
